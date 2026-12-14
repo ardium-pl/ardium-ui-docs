@@ -24,7 +24,7 @@
     "@angular/platform-browser-dynamic": "^22.3.3",
     "@angular/router": "^22.3.3",
     "@ardium-pl/devkit": "^8.4.3",
-    "@ardium-pl/ui": "5.0.0",
+    "@ardium-pl/ui": "5.0.3-alpha.0",
     "case": "^1.6.3",
     "dedent": "^1.7.0",
     "highlight.js": "^11.9.0",
