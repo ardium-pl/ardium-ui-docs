@@ -8,7 +8,8 @@ const timer = new Timer();
 const dirname = import.meta.dirname;
 
 const outputDir = path.join(dirname, '../../../dist/ardium-ui-docs/browser/');
-const indexHtmlPath = path.join(outputDir, 'index.html');
+// the empty app shell; index.html contains the prerendered home page
+const indexHtmlPath = path.join(outputDir, 'index.csr.html');
 const notFoundHtmlPath = path.join(outputDir, '404.html');
 
 (() => {

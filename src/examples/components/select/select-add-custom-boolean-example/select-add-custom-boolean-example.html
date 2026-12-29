@@ -1,0 +1,11 @@
+<div class="example-grid">
+  <ard-select
+    [options]="technologies"
+    [addCustom]="true"
+    searchable
+    placeholder="Choose or type a value"
+    [(value)]="selectedTechnology"
+  />
+
+  <p class="preview">Current value: <strong>{{ selectedTechnology() }}</strong></p>
+</div>

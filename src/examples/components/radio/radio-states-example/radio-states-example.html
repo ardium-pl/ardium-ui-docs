@@ -1,0 +1,19 @@
+<div class="example-grid">
+  <div>
+    <p class="group-title">Mixed states</p>
+    <ard-radio-group [(value)]="fruit">
+      <ard-radio value="apple">Apple</ard-radio>
+      <ard-radio value="banana">Banana</ard-radio>
+      <ard-radio value="orange" disabled>Orange (disabled)</ard-radio>
+    </ard-radio-group>
+  </div>
+
+  <div>
+    <p class="group-title">Readonly group</p>
+    <ard-radio-group [(value)]="readonlyFruit" readonly>
+      <ard-radio value="apple">Apple</ard-radio>
+      <ard-radio value="banana">Banana</ard-radio>
+      <ard-radio value="orange">Orange</ard-radio>
+    </ard-radio-group>
+  </div>
+</div>

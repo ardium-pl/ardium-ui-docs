@@ -1,0 +1,10 @@
+<div class="example-grid">
+  <ard-segment
+    [options]="views"
+    valueFrom="id"
+    labelFrom="title"
+    disabledFrom="unavailable"
+    [(value)]="selected"
+  />
+  <p class="preview">Selected view: <strong>{{ selected() }}</strong></p>
+</div>

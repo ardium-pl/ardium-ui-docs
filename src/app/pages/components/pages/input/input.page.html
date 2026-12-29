@@ -1,0 +1,180 @@
+<app-introduction pageTitle="Input">
+  <p>
+    Input is a lightweight text field for single-line values. It supports Angular forms, clear actions, alignment,
+    compact mode, and projected templates for prefix, suffix, and placeholder content.
+  </p>
+  <app-code-example [data]="InputBasicExampleData" heading="Input overview" [isCodeShown]="false" />
+</app-introduction>
+
+<app-prerequisites moduleName="ArdiumInputModule" [styles]="['input']" />
+
+<section>
+  <app-h2>Using Input</app-h2>
+  <p>
+    Input behaves like a standard Angular form control. Use <code>[(value)]</code> for two-way binding or connect it
+    to reactive forms with <code>[formControl]</code> and <code>formControlName</code>.
+  </p>
+  <p>
+    The component emits <code>(input)</code> whenever the value changes and <code>(clear)</code> when the clear button
+    is clicked.
+  </p>
+  <app-code-example [data]="InputBasicExampleData" heading="Basic input binding" />
+</section>
+
+<section>
+  <app-h2>Styling Input</app-h2>
+  <p>
+    Input components offer styling options similar to other form controls. The input can be customized in 3 main ways:
+    appearance, variant, and compact mode.
+  </p>
+
+  <app-h3>Appearances</app-h3>
+  <p>Appearances control how an input looks.</p>
+  <table class="input-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Appearance</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <ard-input appearance="filled" placeholder="Filled input" />
+        </td>
+        <td>
+          <code>filled</code>
+        </td>
+        <td>A filled appearance with a background color. Good for standard form layouts.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-input appearance="outlined" placeholder="Outlined input" />
+        </td>
+        <td>
+          <code>outlined</code>
+        </td>
+        <td>An outlined appearance with a border. Suitable for most form fields.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-input appearance="transparent" placeholder="Transparent input" />
+        </td>
+        <td>
+          <code>transparent</code>
+        </td>
+        <td>A transparent appearance without visible fill or border emphasis.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Variants</app-h3>
+  <p>Variants control how an input is shaped.</p>
+  <p>
+    The variants <code>rounded</code> and <code>sharp</code> should generally not be used interchangeably in one app.
+  </p>
+  <table class="input-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Variant</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <ard-input variant="rounded" placeholder="Rounded input" />
+        </td>
+        <td>
+          <code>rounded</code>
+        </td>
+        <td>Variant with slightly rounded corners. This is the default.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-input variant="pill" placeholder="Pill input" />
+        </td>
+        <td>
+          <code>pill</code>
+        </td>
+        <td>Variant with fully rounded ends.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-input variant="sharp" placeholder="Sharp input" />
+        </td>
+        <td>
+          <code>sharp</code>
+        </td>
+        <td>Variant with sharp, non-rounded corners.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Compact mode</app-h3>
+  <p>Compact mode reduces the visual size of the input for dense layouts.</p>
+  <table class="input-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Value</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <ard-input placeholder="Default size" />
+        </td>
+        <td>
+          <code>false</code>
+        </td>
+        <td>Regular input height and spacing.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-input placeholder="Compact size" compact />
+        </td>
+        <td>
+          <code>true</code>
+        </td>
+        <td>Reduced height and spacing for tighter UIs.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-code-example [data]="InputTypesExampleData" heading="Input types and compact mode" />
+</section>
+
+<section>
+  <app-h2>Configuration options</app-h2>
+  <p>
+    Input also supports behavior options such as <code>[alignText]</code>, <code>[maxLength]</code>,
+    <code>[clearable]</code>, and <code>[autoTrim]</code>.
+  </p>
+  <p>
+    When <code>[autoTrim]</code> is enabled, leading and trailing spaces are trimmed after blur. The clear button is
+    shown only when <code>[clearable]</code> is enabled and there is a value to clear.
+  </p>
+  <app-code-example [data]="InputFeaturesExampleData" heading="Clearable and trimmed input" />
+</section>
+
+<section>
+  <app-h2>Customizing with templates</app-h2>
+  <p>
+    Prefix and suffix content can be projected using <code>ard-prefix-tmp</code> and <code>ard-suffix-tmp</code>.
+    Placeholder rendering can be customized with <code>ard-placeholder-tmp</code>.
+  </p>
+  <app-code-example [data]="InputTemplatesExampleData" heading="Prefix, suffix, and placeholder templates" />
+</section>
+
+<section>
+  <app-h2>Providing default values</app-h2>
+  <p>
+    Use the <code>provideInputDefaults</code> provider to configure application-wide defaults for Input and merge them
+    with the built-in defaults.
+  </p>
+  <app-code language="typescript" [code]="providingDefaultValuesExampleCode" styled />
+</section>

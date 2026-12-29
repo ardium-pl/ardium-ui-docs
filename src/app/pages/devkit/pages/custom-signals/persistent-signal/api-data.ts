@@ -27,6 +27,11 @@ export const PersistentSignalApiData: ApiPageData = {
           description: 'The key used to persist the value under.',
           type: 'string',
         },
+        {
+          name: 'serialized',
+          description: 'A signal containing the serialized value, or <code>null</code> if there is no value.',
+          type: 'Signal<string | null>',
+        },
       ],
     },
     {
@@ -57,7 +62,7 @@ export const PersistentSignalApiData: ApiPageData = {
           name: 'expires',
           type: 'Date | string | undefined',
           description:
-            'The expiry date of the cookie in UTC date string format. Only used if the storage method is set to cookies, otherwise ignored.',
+            'The expiry date of the cookie in UTC date string format. Ignored by browsers if <code>maxAge</code> is set as well. Only used if the storage method is set to cookies, otherwise ignored.',
         },
         {
           name: 'maxAge',
@@ -112,7 +117,7 @@ export const PersistentSignalApiData: ApiPageData = {
           name: 'initialValue',
           type: 'T | null',
           description:
-            'The initial value for the signal. Will only be used if there is no value in the persistent storage.',
+            'The initial value for the signal. Used until the first render, and afterwards only if there is no value in the persistent storage.',
           required: true,
         },
         {

@@ -16,9 +16,6 @@ export class PersistentSignalSerializationExample {
     method: PersistentStorageMethod.LocalStorage,
     serialize: v => String(!!v),
     deserialize: v => v === 'true',
+    nonNullable: true,
   });
-
-  get termsValue() {
-    return localStorage.getItem('accepts-terms') ?? 'null';
-  }
 }

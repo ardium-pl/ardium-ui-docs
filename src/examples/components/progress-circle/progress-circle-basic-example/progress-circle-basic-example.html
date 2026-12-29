@@ -1,0 +1,16 @@
+<div class="circle-grid">
+  <div class="item">
+    <ard-progress-circle [value]="upload()" />
+    <p>Upload</p>
+  </div>
+
+  <div class="item">
+    <ard-progress-circle [value]="tests()" color="warn" />
+    <p>Tests</p>
+  </div>
+
+  <div class="item">
+    <ard-progress-circle [value]="coverage()" color="success" />
+    <p>Coverage</p>
+  </div>
+</div>

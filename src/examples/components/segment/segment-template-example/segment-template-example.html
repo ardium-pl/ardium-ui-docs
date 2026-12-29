@@ -1,0 +1,8 @@
+<ard-segment [options]="options" [(value)]="selected">
+  <ng-template ard-segm-option-tmp let-item="item">
+    <span class="template-option">
+      <strong>{{ item.itemData.symbol }}</strong>
+      <span>{{ item.label }}</span>
+    </span>
+  </ng-template>
+</ard-segment>

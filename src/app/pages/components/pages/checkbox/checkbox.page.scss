@@ -1,3 +1,7 @@
 :host {
   display: block;
 }
+
+.checkbox-table td:first-of-type {
+  max-width: 0;
+}

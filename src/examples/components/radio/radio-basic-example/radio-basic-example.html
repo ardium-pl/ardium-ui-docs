@@ -1,0 +1,9 @@
+<div class="example-grid">
+  <ard-radio-group [(value)]="shippingMethod">
+    <ard-radio value="standard">Standard shipping</ard-radio>
+    <ard-radio value="express">Express shipping</ard-radio>
+    <ard-radio value="pickup">Store pickup</ard-radio>
+  </ard-radio-group>
+
+  <p class="preview">Selected method: <strong>{{ shippingMethod() }}</strong></p>
+</div>

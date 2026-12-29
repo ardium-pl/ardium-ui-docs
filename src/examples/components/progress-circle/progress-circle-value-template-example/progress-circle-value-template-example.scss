@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.example-grid {
+  display: grid;
+  justify-items: center;
+}
+
+.value-text {
+  font-size: 0.75rem;
+  white-space: nowrap;
+}

@@ -18,7 +18,7 @@ export const ClickOutisdeApiData: ApiPageData = {
         {
           name: 'ardClickOutside',
           description: 'Fired when the user clicks or touches outside of a given element.',
-          type: 'MouseEvent',
+          type: 'MouseEvent | TouchEvent',
         }
       ]
     },

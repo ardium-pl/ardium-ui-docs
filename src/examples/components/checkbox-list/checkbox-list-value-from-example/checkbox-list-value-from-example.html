@@ -1,0 +1,12 @@
+<div class="example-grid">
+  <ard-checkbox-list
+    [options]="apiItems"
+    [(value)]="selectedIds"
+    valueFrom="id"
+    labelFrom="title"
+    disabledFrom="blocked"
+    maxLength="3"
+  />
+
+  <p class="preview">Selected IDs: <strong>{{ selectedIds().join(', ') || '-' }}</strong></p>
+</div>

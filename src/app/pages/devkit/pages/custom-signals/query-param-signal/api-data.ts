@@ -22,6 +22,11 @@ export const QueryParamSignalApiData: ApiPageData = {
           description: 'The name of the URL query param to be used.',
           type: 'string',
         },
+        {
+          name: 'serialized',
+          description: 'A signal containing the serialized value, or <code>null</code> if there is no value.',
+          type: 'Signal<string | null>',
+        },
       ],
       methods: [
         {

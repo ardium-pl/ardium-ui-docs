@@ -1,16 +1,16 @@
 import { CommonModule } from '@angular/common';
 import {
-    AfterViewInit,
-    Component,
-    computed,
-    effect,
-    inject,
-    input,
-    model,
-    OnInit,
-    signal,
-    viewChild,
-    ViewContainerRef,
+  afterNextRender,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  model,
+  OnInit,
+  signal,
+  viewChild,
+  ViewContainerRef,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { coerceBooleanProperty } from '@ardium-pl/devkit';
@@ -71,7 +71,7 @@ const TAB_SORT_ORDER = ['HTML', 'TS', 'SCSS', 'CSS'];
     '[class.has-single-tab]': 'mappedData().length === 1',
   },
 })
-export class CodeExampleComponent implements OnInit, AfterViewInit {
+export class CodeExampleComponent implements OnInit {
   readonly data = input.required<CodeExampleData>();
 
   readonly heading = input.required<string>();
@@ -100,6 +100,9 @@ export class CodeExampleComponent implements OnInit, AfterViewInit {
         this.isCodeShown.set(false);
       }
     });
+
+    // Live examples may use browser-only APIs, timers or the current date, so they are never prerendered.
+    afterNextRender(() => this._renderComponent());
   }
   readonly isCodeShown = model<boolean>(true);
 
@@ -175,9 +178,6 @@ export class CodeExampleComponent implements OnInit, AfterViewInit {
   private readonly componentLoader = inject(ComponentLoaderService);
   readonly exampleDisplay = viewChild<any, ViewContainerRef>('exampleDisplay', { read: ViewContainerRef });
 
-  ngAfterViewInit(): void {
-    this._renderComponent();
-  }
   private _renderComponent() {
     if (this.viewInFullWindowLink()) return;
     const cmp = this.data().component;

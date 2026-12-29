@@ -14,3 +14,4 @@ minimumReleaseAgeExclude:
   - '@ngtools/webpack@21.2.33'
   - '@schematics/angular@21.2.33'
   - '@ardium-pl/ui@5.0.2'
+  - '@ardium-pl/devkit@8.4.4 || 8.4.5'

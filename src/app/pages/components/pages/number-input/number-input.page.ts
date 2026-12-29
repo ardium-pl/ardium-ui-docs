@@ -2,13 +2,13 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ArdiumFormFieldModule, ArdiumNumberInputModule } from '@ardium-pl/ui';
 import {
-    NumberInputBasicExampleData,
-    NumberInputCompactExampleData,
-    NumberInputEmittedEventsExampleData,
-    NumberInputFloatExampleData,
-    NumberInputMinMaxStepExampleData,
-    NumberInputNoButtonsExampleData,
-    NumberInputPrefixSuffixExampleData
+  NumberInputBasicExampleData,
+  NumberInputCompactExampleData,
+  NumberInputEmittedEventsExampleData,
+  NumberInputFloatExampleData,
+  NumberInputMinMaxStepExampleData,
+  NumberInputNoButtonsExampleData,
+  NumberInputPrefixSuffixExampleData
 } from '@examples';
 import { ArticleSectionsModule } from '../../../../components/article-sections/article-sections.module';
 import { CodeExampleComponent } from '../../../../components/code-example/code-example.component';

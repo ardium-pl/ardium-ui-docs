@@ -68,5 +68,9 @@
       Ensure that the target element has its styles (padding, borders) explicitly set if exact measurements are needed,
       as these functions rely on computed style values. Missing styles might lead to unexpected dimensions.
     </li>
+    <li>
+      Only call these functions in the browser, for example inside of <code>afterNextRender</code>. They do not work
+      during server-side rendering, because elements have no dimensions there.
+    </li>
   </ul>
 </section>

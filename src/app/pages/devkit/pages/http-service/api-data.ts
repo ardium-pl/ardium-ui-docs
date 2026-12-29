@@ -122,7 +122,7 @@ export const HttpServiceApiData: ApiPageData = {
             },
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL, used only if methodOrReq is a string.',
             },
             {
@@ -153,7 +153,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },
@@ -191,7 +191,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },
@@ -223,7 +223,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },
@@ -255,7 +255,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The resource URL to request.',
               required: true,
             },
@@ -282,7 +282,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },
@@ -314,7 +314,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },
@@ -357,7 +357,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },
@@ -400,7 +400,7 @@ export const HttpServiceApiData: ApiPageData = {
           params: [
             {
               name: 'url',
-              type: 'string',
+              type: 'string | (string | number)[]',
               description: 'The endpoint URL.',
               required: true,
             },

@@ -1,0 +1,123 @@
+<app-introduction pageTitle="Progress Circle">
+  <p>
+    Progress circles show completion as a circular visual indicator. They support configurable color, appearance,
+    variant, and direction while remaining compact for dashboards and summary cards.
+  </p>
+  <app-code-example [data]="ProgressCircleBasicExampleData" heading="Progress circle overview" [isCodeShown]="false" />
+</app-introduction>
+
+<app-prerequisites moduleName="ArdiumProgressCircleModule" [styles]="['progress-circle']" />
+
+<section>
+  <app-h2>Value and direction</app-h2>
+  <p>
+    A progress circle computes completion from <code>[value]</code> and <code>[max]</code>. By default it fills forward,
+    but you can invert the fill direction with <code>[reverse]</code>.
+  </p>
+  <p>
+    Use <code>[hideValue]</code> to hide text output in the center, or keep it visible for ring-based presentations.
+  </p>
+  <app-code-example [data]="ProgressCircleBasicExampleData" heading="Progress values" />
+</section>
+
+<section>
+  <app-h2>Styling progress circles</app-h2>
+  <p>
+    Progress Circle visuals can be adjusted with <code>[appearance]</code>, <code>[variant]</code>,
+    <code>[color]</code>, <code>[reverse]</code>, and <code>[hideValue]</code>.
+  </p>
+
+  <app-h3>Appearances</app-h3>
+  <p>Appearance controls the look of the circle background.</p>
+  <table class="progress-circle-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Appearance</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="ring" appearance="transparent" /></td>
+        <td><code>transparent</code></td>
+        <td>Leaves the background clear and shows only the progress arc.</td>
+      </tr>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="ring" appearance="colorless" /></td>
+        <td><code>colorless</code></td>
+        <td>Uses a neutral background tone behind the progress arc.</td>
+      </tr>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="ring" appearance="colored" color="info" /></td>
+        <td><code>colored</code></td>
+        <td>Tints the background using the selected component color.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Variants</app-h3>
+  <p>Variant controls whether the circle is rendered as a ring or fully filled disk.</p>
+  <table class="progress-circle-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Variant</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="ring" appearance="transparent" /></td>
+        <td><code>ring</code></td>
+        <td>Ring-shaped variant that keeps the center area visible.</td>
+      </tr>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="full" appearance="colorless" /></td>
+        <td><code>full</code></td>
+        <td>Filled-disk variant for bold visual emphasis.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Direction and center value</app-h3>
+  <table class="progress-circle-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Input</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="ring" reverse /></td>
+        <td><code>[reverse]</code></td>
+        <td>Inverts fill direction so progress grows from the opposite side.</td>
+      </tr>
+      <tr>
+        <td><ard-progress-circle [value]="70" variant="ring" hideValue /></td>
+        <td><code>[hideValue]</code></td>
+        <td>Hides the center value content.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <app-h2>Custom value template</app-h2>
+  <p>
+    The center content can be customized with <code>ng-template[ard-value-tmp]</code>. The template receives
+    <code>value</code>, <code>max</code>, and <code>percentValue</code> in its context.
+  </p>
+  <app-code-example [data]="ProgressCircleValueTemplateExampleData" heading="Custom center value template" />
+</section>
+
+<section>
+  <app-h2>Providing default values</app-h2>
+  <p>
+    Default values for the progress circle can be supplied with <code>provideProgressCircleDefaults</code>. This helps
+    keep visual settings consistent across an application.
+  </p>
+  <app-code language="typescript" [code]="providingDefaultValuesExampleCode" styled />
+</section>

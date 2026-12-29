@@ -1,0 +1,94 @@
+<app-introduction pageTitle="Radio Button">
+  <p>
+    Radio buttons allow users to select a single option from a list. Use <code>ard-radio-group</code> to coordinate
+    multiple <code>ard-radio</code> items and bind the selected value.
+  </p>
+  <app-code-example [data]="RadioBasicExampleData" heading="Radio group overview" [isCodeShown]="false" />
+</app-introduction>
+
+<app-prerequisites moduleName="ArdiumRadioModule" [styles]="['radio']" />
+
+<section>
+  <app-h2>Using radio groups</app-h2>
+  <p>
+    The radio group exposes <code>[(value)]</code> and keeps exactly one matching radio selected. Each
+    <code>ard-radio</code> should define a unique <code>value</code> within the group.
+  </p>
+  <p>
+    Radio buttons emit selection events from the individual component (<code>select</code>, <code>unselect</code>,
+    <code>selectedChange</code>), while the group is usually consumed through its two-way <code>value</code> binding.
+  </p>
+  <app-code-example [data]="RadioBasicExampleData" heading="Single selection with [(value)]" />
+</section>
+
+<section>
+  <app-h2>Styling radio buttons</app-h2>
+  <p>Radio buttons can be styled with color and arranged with the group layout rules.</p>
+
+  <app-h3>Colors</app-h3>
+  <p>Color controls the accent used by selected radio buttons.</p>
+  <table class="radio-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Color</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-radio color="none" selected readonly>None</ard-radio></td>
+        <td><code>none</code></td>
+        <td>Neutral style without semantic coloring.</td>
+      </tr>
+      <tr>
+        <td><ard-radio color="primary" selected readonly>Primary</ard-radio></td>
+        <td><code>primary</code></td>
+        <td>Primary accent color and default radio color.</td>
+      </tr>
+      <tr>
+        <td><ard-radio color="secondary" selected readonly>Secondary</ard-radio></td>
+        <td><code>secondary</code></td>
+        <td>Secondary accent used for alternative emphasis.</td>
+      </tr>
+      <tr>
+        <td><ard-radio color="danger" selected readonly>Danger</ard-radio></td>
+        <td><code>danger</code></td>
+        <td>Used for destructive or critical options.</td>
+      </tr>
+      <tr>
+        <td><ard-radio color="warn" selected readonly>Warn</ard-radio></td>
+        <td><code>warn</code></td>
+        <td>Used for warning-oriented options.</td>
+      </tr>
+      <tr>
+        <td><ard-radio color="success" selected readonly>Success</ard-radio></td>
+        <td><code>success</code></td>
+        <td>Used for positive or confirmation-oriented options.</td>
+      </tr>
+      <tr>
+        <td><ard-radio color="info" selected readonly>Info</ard-radio></td>
+        <td><code>info</code></td>
+        <td>Used for informational options.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <app-h2>Disabled and readonly states</app-h2>
+  <p>
+    Use <code>[disabled]</code> to block interaction for a specific radio. Use <code>[readonly]</code> on a group or
+    an item to keep the value visible while preventing user changes.
+  </p>
+  <app-code-example [data]="RadioStatesExampleData" heading="Disabled and readonly radio states" />
+</section>
+
+<section>
+  <app-h2>Providing default values</app-h2>
+  <p>
+    Default values for radio button properties can be configured with <code>provideRadioDefaults</code>. The provided
+    values are merged with library defaults.
+  </p>
+  <app-code language="typescript" [code]="providingDefaultValuesExampleCode" styled />
+</section>

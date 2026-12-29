@@ -1,0 +1,42 @@
+ard-select {
+  width: 18rem;
+}
+
+.color-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatch {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 9999px;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hex {
+  font-size: 0.75rem;
+}
+
+.sea-green {
+  background-color: #2a9d8f;
+}
+
+.coral {
+  background-color: #e76f51;
+}
+
+.deep-blue {
+  background-color: #264653;
+}
+
+.sand {
+  background-color: #e9c46a;
+}

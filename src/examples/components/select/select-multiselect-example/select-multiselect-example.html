@@ -1,0 +1,15 @@
+<div class="example-grid">
+  <ard-select
+    [options]="tags"
+    valueFrom="id"
+    labelFrom="label"
+    multiselectable
+    maxLength="5"
+    itemDisplayLimit="3"
+    clearable
+    keepOpen
+    [(value)]="selectedTags"
+  />
+
+  <p class="preview">Selected tags: <strong>{{ selectedTags().join(', ') || '-' }}</strong></p>
+</div>

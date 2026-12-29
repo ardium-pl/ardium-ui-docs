@@ -1,0 +1,22 @@
+<div class="example-grid">
+  <ard-checkbox-list
+    [options]="tasks"
+    [(value)]="selected"
+  >
+    <ng-template ard-checkbox-tmp let-selected>
+      {{ selected ? '☑' : '☐' }}
+    </ng-template>
+
+    <ng-template
+      ard-label-tmp
+      let-item
+    >
+      <span class="label">
+        <strong>{{ item.label }}</strong>
+        <small>({{ item.value }})</small>
+      </span>
+    </ng-template>
+  </ard-checkbox-list>
+
+  <p class="preview">Selected tasks: <strong>{{ selected().join(', ') || '-' }}</strong></p>
+</div>

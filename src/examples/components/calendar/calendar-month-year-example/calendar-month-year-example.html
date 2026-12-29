@@ -1,0 +1,11 @@
+<div class="picker-layout">
+  <ard-date-input
+    #dateInput
+    [startView]="startView"
+    (yearSelect)="selectedYear.set($event)"
+    (monthSelect)="onMonthSelect($event, dateInput)"
+    [value]="selectedMonthYear()"
+    [serializeFn]="monthYearSerializer"
+    inputReadOnly
+  />
+</div>

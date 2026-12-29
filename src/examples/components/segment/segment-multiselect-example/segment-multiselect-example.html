@@ -1,0 +1,4 @@
+<div class="example-grid">
+  <ard-segment [options]="channels" multiselectable maxLength="3" [(value)]="selected" />
+  <p class="preview">Selected channels: <strong>{{ selected().join(', ') || '-' }}</strong></p>
+</div>

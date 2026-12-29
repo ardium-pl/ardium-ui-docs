@@ -1,0 +1,51 @@
+<ard-select
+  [options]="products"
+  valueFrom="id"
+  labelFrom="label"
+  multiselectable
+  clearable
+  keepOpen
+  maxLength="4"
+  [(value)]="selectedProductIds"
+  (valueChange)="addEvent('valueChange', $event)"
+  (add)="addEvent('add', $event)"
+  (failedToAdd)="addEvent('failedToAdd', $event)"
+  (remove)="addEvent('remove', $event)"
+  (clear)="addEvent('clear')"
+  (open)="addEvent('open')"
+  (close)="addEvent('close')"
+  (focus)="addEvent('focus')"
+  (blur)="addEvent('blur')"
+  (scroll)="addScrollEvent($event)"
+  (scrollToEnd)="addEvent('scrollToEnd')"
+/>
+
+<p>
+  <button (click)="eventLog.set([])">Clear events</button>
+
+  Newest events are shown at the top.
+</p>
+
+<div class="grid">
+  <table>
+    <tbody>
+      @for (event of eventLog(); track $index) {
+      <tr>
+        <td><code>({{ event[0] }})</code></td>
+        <td><code>$event = {{ event[1] }}</code></td>
+      </tr>
+      } @empty {
+      <tr>
+        <td>Emitted events will be shown here.</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  <div>
+    <p>
+      Scroll position from last <code>scroll</code> event: {{ scrollPositionFromEvent() !== null ?
+      scrollPositionFromEvent() + 'px' : 'undefined' }}
+    </p>
+    <p>Scroll event count: {{ scrollEventCount() }}</p>
+  </div>
+</div>

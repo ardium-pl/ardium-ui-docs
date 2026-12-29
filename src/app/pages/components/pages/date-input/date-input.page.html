@@ -1,0 +1,343 @@
+<app-introduction pageTitle="Date Input">
+  <p>
+    Date Input combines a text field with a popup calendar, allowing users to enter a date by typing or select it
+    visually. It is built for native JavaScript <code>Date</code> values and works as a form-field control, so it can
+    participate in Angular form state, validation, disabled and readonly modes, and two-way binding. The connected
+    calendar shares the input's value and restriction settings, keeping the editable text and calendar representation in
+    sync.
+  </p>
+  <app-code-example [data]="CalendarDateInputExampleData" heading="Date Input overview" [isCodeShown]="false" />
+</app-introduction>
+
+<app-prerequisites moduleName="ArdiumDateInputModule" [styles]="['date-input', 'calendar']" />
+
+<section>
+  <app-h2>Using date input</app-h2>
+  <p>
+    Use <code>[(value)]</code> to bind the selected date. Ardium Date Input accepts a JavaScript <code>Date</code> when
+    a date is selected and <code>null</code> when it is empty. A binding initialized with no value remains empty until
+    the user types a valid date or chooses one in the popup calendar.
+  </p>
+  <p>
+    Typing in a date is supported in addition to calendar selection. Ardium serializes the current
+    <code>Date</code> into text for display and deserializes typed text when the input loses focus or submits it with
+    Enter. This means Date Input can support both direct keyboard entry and a visual selection workflow without
+    replacing the underlying native <code>Date</code> model.
+  </p>
+  <p>
+    See the <a href="#customizing-serialization-and-deserialization">custom serialization section</a> for details on
+    changing the text format or parsing rules.
+  </p>
+  <app-code-example [data]="CalendarDateInputExampleData" heading="Single-date value binding" />
+</section>
+
+<section>
+  <app-h2>Date range selection</app-h2>
+  <p>
+    Use <code>ard-date-range-input</code> when the user must select a start date and an end date together. The user
+    first selects the start date and then the end date. If the user selects the start date and then tries selecting an
+    earlier date, the start date will be updated accordingly.
+  </p>
+  <p>
+    Its <code>[(value)]</code> binding may be <code>null</code> for no selection, a <code>DateRange</code> with both
+    <code>from</code> and <code>to</code> set for a complete range, or a <code>PartialDateRange</code> with only
+    <code>from</code> set when the user only selected the start date.
+  </p>
+  <p>
+    Range selection also shares the same calendar restrictions, view state, formatting, disabled behavior, keyboard
+    navigation, and popup lifecycle as single-date Date Input. The range input remains the most appropriate choice when
+    both endpoints belong to the same interaction and should move, validate, and clear as one value.
+  </p>
+  <app-code-example [data]="CalendarDateRangeExampleData" heading="Date range value binding" />
+
+  <app-h3>Multipage date range input</app-h3>
+  <p>
+    Use <code>ard-multipage-date-range-input</code> when users will frequently select ranges spanning several months. It
+    renders multiple calendar pages side by side in one popup, so selecting the start and end of a longer range requires
+    less page navigation. Set <code>[numberOfCalendars]</code> to control how many adjacent pages are displayed.
+  </p>
+  <p>
+    Multipage range selection follows the same range value shape and calendar restriction model as
+    <code>ard-date-range-input</code>. Changing pages in one calendar updates the shared active year and month state for
+    the adjacent pages, keeping the displayed period synchronized while the user moves through the selection.
+  </p>
+  <app-code-example [data]="CalendarMultipageRangeExampleData" heading="Multipage range selection" />
+</section>
+
+<section>
+  <app-h2>Setting the calendar view</app-h2>
+  <p>
+    Set <code>[startView]</code> to choose the view shown the first time the popup opens. It can be set to
+    <code>ArdCalendarView.Days</code>, <code>ArdCalendarView.Months</code>, or <code>ArdCalendarView.Years</code>. The
+    days view shows individual dates, the months view shows a twelve-month view, and the years view shows a 4x6 grid of
+    years, where the first year is always a multiple of 4, and the present year is always in the third row.
+  </p>
+  <p>
+    When no date is selected, the calendar opens around the current year and month. When a date is already selected, it
+    opens on the year and month containing that date instead. This makes <code>[startView]</code> useful for workflows
+    that usually begin with months or years, such as birth dates, reporting periods, or month-only scheduling, while
+    preserving the expected navigation position after a value has already been chosen.
+  </p>
+  <app-code-example [data]="CalendarStartViewExampleData" heading="Starting in years view" />
+</section>
+
+<section>
+  <app-h2>Watching the views for changes</app-h2>
+  <p>
+    The calendar emits <code>yearSelect</code> when a year is chosen, <code>monthSelect</code> when a month is chosen,
+    and <code>activePageChange</code> whenever the visible year or month page changes. These outputs describe
+    navigation; they do not replace the normal selected-date model binding. They are useful for syncing UI state,
+    emulating a month/year-only picker, or reacting to the calendar view as the user explores it.
+  </p>
+  <p>
+    Year and month selection follow the calendar's own navigation hierarchy. Selecting a year in the years view moves
+    the popup into the months view; selecting a month moves it into the days view. The active year and month can also be
+    bound with <code>[(activeYear)]</code>, <code>[(activeMonth)]</code>, and <code>[(activeView)]</code> when the
+    surrounding application needs explicit control over or visibility into the calendar position.
+  </p>
+  <p>
+    The following month-and-year picker uses <code>yearSelect</code> and <code>monthSelect</code> to build a normalized
+    Date whose day is 1. It starts in the years view and closes after the month is selected, so the resulting value
+    represents a month and year without exposing the day-selection step.
+  </p>
+  <app-code-example [data]="CalendarMonthYearExampleData" heading="Month-and-year picker" />
+</section>
+
+<section>
+  <app-h2>Setting restrictions</app-h2>
+  <p>
+    Use <code>[min]</code> and <code>[max]</code> to define a continuous selectable date interval. Dates before the
+    minimum or after the maximum are disabled in the calendar and cannot be selected. The popup also stops normal page
+    navigation beyond the month or year containing a bound, preventing users from moving into unavailable regions.
+  </p>
+  <p>
+    Restriction values are Date objects and are normalized to date-only values when they are read. The
+    <code>[minMaxStrategy]</code> setting controls how typed text is handled: <code>Adjust</code> moves an out-of-range
+    typed date to the nearest configured bound, while <code>Allow</code> permits a value outside the bounds.
+  </p>
+  <app-code-example [data]="CalendarMinMaxExampleData" heading="Minimum and maximum dates" />
+
+  <app-h3>Using a filter function</app-h3>
+  <p>
+    Use <code>[filter]</code> for eligibility rules that cannot be described by a continuous minimum and maximum range.
+    The function receives each candidate Date and returns <code>true</code> when it may be selected or
+    <code>false</code>
+    when it must be disabled. Filtered dates are disabled in the calendar and cannot become the selected value.
+  </p>
+  <p>
+    Unlike <code>[min]</code> and <code>[max]</code>, a filter does not necessarily prevent the user from navigating
+    through pages that contain filtered dates. It is best suited to rules such as weekdays only, holidays, availability,
+    or other local conditions. Min/max bounds and filters can be combined when a page needs both an overall interval and
+    additional date eligibility rules.
+  </p>
+  <app-code-example [data]="CalendarFilterExampleData" heading="Filtering out weekends" />
+</section>
+
+<section>
+  <app-h2>Date input events</app-h2>
+  <p>
+    Date Input exposes model and interaction events separately so applications can distinguish selection from user text
+    entry. <code>valueChange</code> is the primary model event and contains the selected <code>Date</code> or
+    <code>null</code>. <code>dateInputValueChange</code> contains the raw text displayed or entered in the Date Input
+    text field before or instead of final deserialization.
+  </p>
+  <p>
+    Popup lifecycle and calendar navigation are exposed through <code>open</code>, <code>close</code>,
+    <code>isOpenChange</code>, <code>yearSelect</code>, <code>monthSelect</code>, <code>activeYearChange</code>,
+    <code>activeMonthChange</code>, and <code>activeViewChange</code>. Focus and touch events describe whether the
+    control received focus and whether it should be considered touched by form logic.
+  </p>
+  <ul>
+    <li><code>valueChange</code>: emitted when the selected date changes.</li>
+    <li><code>dateInputValueChange</code>: emitted when the text inside the date input changes.</li>
+    <li><code>open</code>: emitted when the popup opens.</li>
+    <li><code>close</code>: emitted when the popup closes.</li>
+    <li><code>isOpenChange</code>: emitted when the popup open state changes.</li>
+    <li><code>focus</code> and <code>blur</code>: emitted for date input focus lifecycle changes.</li>
+    <li><code>yearSelect</code>: emitted when a year is selected.</li>
+    <li><code>monthSelect</code>: emitted when a month is selected.</li>
+    <li><code>activeYearChange</code>: emitted when the currently visible year changes.</li>
+    <li><code>activeMonthChange</code>: emitted when the currently visible month changes.</li>
+    <li><code>activeViewChange</code>: emitted when the currently active calendar view changes.</li>
+  </ul>
+  <p>
+    Range inputs emit the same popup, focus, and calendar-navigation behavior, but their
+    <code>valueChange</code> payload is a range rather than a single Date.
+  </p>
+  <app-code-example [data]="CalendarEventsExampleData" heading="Real-time date input event log" [isCodeShown]="false" />
+</section>
+
+<section>
+  <app-h2>Disabling parts of the datepicker</app-h2>
+  <p>
+    <code>disabled</code> disables the complete Date Input control and popup calendar. It also removes the control from
+    normal interaction and applies disabled form-field state. This is the broadest state when neither typing nor
+    calendar selection should be available.
+  </p>
+  <p>
+    <code>inputReadOnly</code> prevents text editing while preserving the popup calendar, allowing users to choose a
+    date visually without modifying the serialized text manually. <code>calendarDisabled</code> disables popup calendar
+    interaction but leaves the text field usable for typed values. <code>calendarHidden</code> removes the popup entry
+    point from the UI but does not disable typed date entry.
+  </p>
+  <p>
+    These inputs can be combined with the general <code>readonly</code> and <code>disabled</code> form-control states.
+    The API separately defines whether the text input is read-only and whether the calendar portion is disabled or
+    hidden, so applications can enable the exact interaction level required.
+  </p>
+  <app-code-example [data]="CalendarDisabledExampleData" heading="Independent input and calendar states" />
+</section>
+
+<section>
+  <app-h2>Manually opening and closing the calendar</app-h2>
+  <p>
+    Date Input exposes imperative <code>open()</code>, <code>close()</code>, and <code>toggle()</code> methods. These
+    methods respect disabled and readonly state, and closing or opening emits the corresponding popup lifecycle events.
+    A template reference is the simplest way to call them from a nearby button or command.
+  </p>
+  <p>
+    Bind <code>[(isOpen)]</code> when the popup state must also be synchronized with component state. This creates a
+    bidirectional connection: application code can open or close the popup, while user interaction updates
+    <code>isOpen</code> for the surrounding template or form. Opening can also apply
+    <code>[startView]</code> immediately, ensuring that a dynamically triggered popup starts in the configured view.
+  </p>
+  <app-code-example [data]="CalendarManualExampleData" heading="Open and close by template reference" />
+</section>
+
+<section>
+  <app-h2>Inline calendar</app-h2>
+  <p>
+    Use <code>ard-calendar</code> directly when the calendar should remain visible on the page instead of being
+    contained in a popup. Inline calendars support the full days, months, and years navigation hierarchy and use the
+    same <code>[(value)]</code>, restrictions, formatting inputs, and templates as Date Input's popup calendar.
+  </p>
+  <p>
+    Because an inline calendar has no text-input wrapper, it is especially useful for dashboards, scheduling panels,
+    comparison layouts, or pages where date selection is the primary action. Its size follows the width and month grid
+    needed for the active view; constrain or expand the host element when a larger or smaller calendar is required.
+  </p>
+  <app-code-example [data]="CalendarInlineExampleData" heading="Inline calendar value binding" />
+</section>
+
+<section>
+  <app-h2>Internationalization and customization</app-h2>
+  <p>
+    Internationalization in Ardium Date Input covers more than a single display string. Locale-aware formatting,
+    first-weekday layout, calendar header patterns, weekday labels, month and year cells, and custom templates can all
+    be configured independently. Combining these settings allows Date Input to match a product's language, regional
+    conventions, and visual hierarchy.
+  </p>
+
+  <app-h3>Setting the locale</app-h3>
+  <p>
+    Date formatting follows Angular's locale infrastructure. Provide <code>LOCALE_ID</code> at application bootstrap to
+    establish a locale for DatePipe and locale-aware components, or override it for a narrower feature scope when a
+    section of the application needs different formatting.
+  </p>
+  <p>
+    Locale configuration affects labels and formatting tokens, but it does not replace the native Date model. The
+    component still stores JavaScript <code>Date</code> values, while serialization and format inputs determine how
+    those values are presented and parsed in the text field.
+  </p>
+  <app-code language="typescript" [code]="localeCode" styled />
+
+  <app-h3>Customizing date formats</app-h3>
+  <p>
+    Date Input separates format configuration by calendar region. Header format inputs control month and year headers,
+    weekday inputs control compact and title labels, and floating-month, year, month, and day inputs control the text
+    rendered inside individual calendar elements.
+  </p>
+  <p>
+    Use these inputs when the default Angular date-format patterns do not match the desired interface. Format strings
+    are especially useful for reducing duplicated text in dense layouts, for example by changing a full month label to
+    an abbreviated month or removing the year from a compact header.
+  </p>
+  <app-code language="xml" [code]="dateFormatsCode" styled />
+
+  <app-h3>Changing the first weekday</app-h3>
+  <p>
+    Set <code>[firstWeekday]</code> to an integer from 0 through 6, where 0 represents Sunday and 6 represents Saturday.
+    The days grid rotates to begin with the selected weekday while preserving the normal seven-day sequence.
+  </p>
+  <p>
+    The default is Monday. Values outside the valid range are normalized or reported according to the library's
+    validation behavior, so product configuration should keep the value within the documented Sunday-to-Saturday range.
+  </p>
+  <app-code language="xml" [code]="firstWeekdayCode" styled />
+</section>
+
+<section>
+  <app-h2>Customizing serialization and deserialization</app-h2>
+  <p>
+    <code>serializeFn</code> converts a <code>Date | null</code> into the text shown by a Date Input. It is called
+    whenever the current model must be reflected in the text field, including initial binding and changes selected from
+    the calendar. <code>deserializeFn</code> receives the typed string and the previous value, then returns the Date
+    that should become the partial or complete model value.
+  </p>
+  <p>
+    These functions make it possible to accept application-specific text formats, normalize ambiguous input, preserve
+    the previous value while typing, or render month-only and year-only values. The functions should be deterministic
+    and should return <code>null</code> for text that cannot be parsed safely.
+  </p>
+  <app-code language="typescript" [code]="serializationCode" styled />
+  <app-code language="xml" [code]="serializationCodeHtml" styled />
+</section>
+
+<section>
+  <app-h2>Customizing the calendar header</app-h2>
+  <p>
+    Replace the days-view header with <code>ng-template[ard-header-tmp]</code> when the default month title and
+    navigation controls do not match the surrounding interface. The template receives navigation callbacks for previous
+    and next month or year actions, the displayed month and year, and callbacks for opening the months or years view.
+  </p>
+  <p>
+    Header templates remain part of the Date Input popup and should preserve a clear way to navigate and switch views. A
+    custom header is often used for branded layouts, shortened titles, or controls that connect calendar navigation to
+    other application state.
+  </p>
+  <app-code-example [data]="CalendarHeaderExampleData" heading="Custom days-view header template" />
+</section>
+
+<section>
+  <app-h2>Keyboard interactions</app-h2>
+  <p>
+    The popup and inline calendar views support directional navigation, page navigation, Home and End selection, and
+    Enter to select the highlighted entry. Arrow keys follow the active view: days move between dates, months move
+    between months, and years move between years. Page and Alt+Page navigation move across larger periods in the months
+    and years views.
+  </p>
+  <p>
+    Escape closes an open popup, while Enter in the text field commits the typed date workflow and closes the popup in
+    the normal Date Input interaction model. Custom headers and templates should preserve keyboard focus and not replace
+    navigation controls with elements that remove the calendar's role as a navigable grid.
+  </p>
+  <app-keyboard-interactions
+    [interactions]="[
+      { keys: 'ArrowLeft, ArrowRight', description: 'Move between days, months, or years in the active view' },
+      { keys: 'ArrowUp, ArrowDown', description: 'Move vertically through the active calendar grid' },
+      { keys: 'Home', description: 'Move to the first day, month, or year in the current page' },
+      { keys: 'End', description: 'Move to the last day, month, or year in the current page' },
+      { keys: 'PageUp', description: 'Move to the previous month, year, or year page' },
+      { keys: 'PageDown', description: 'Move to the next month, year, or year page' },
+      { keys: 'Alt+PageUp', description: 'Move to the same position across a larger year interval' },
+      { keys: 'Alt+PageDown', description: 'Move to the same position across a larger year interval' },
+      { keys: 'Enter', description: 'Select the highlighted day, month, or year' },
+      { keys: 'Escape', description: 'Close an open popup date input' }
+    ]"
+  />
+</section>
+
+<section>
+  <app-h2>Providing default values</app-h2>
+  <p>
+    Use <code>provideDateInputDefaults</code> to define application-wide defaults for Date Input behavior and
+    appearance. It accepts a partial <code>ArdDateInputDefaults</code> object and merges it with the library defaults,
+    allowing individual components to override values without defining every configuration field.
+  </p>
+  <p>
+    Defaults can cover appearance, variant, compact density, initial view, typed-input read-only behavior, calendar
+    visibility and disabling, date restrictions, serialization, and date-format patterns. Providing these values once is
+    useful for products that need consistent date input behavior across multiple forms.
+  </p>
+  <app-code language="typescript" [code]="providingDateInputDefaultsCode" styled />
+</section>

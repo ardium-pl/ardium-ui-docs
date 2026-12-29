@@ -2,4 +2,4 @@
 <input type="text" id="favorite-color" [(ngModel)]="favoriteColor" />
 <button (click)="clearSignal()">Clear</button>
 
-<p>URL query params: {{ queryParams }}</p>
+<p>Query param value: {{ favoriteColor.serialized() ?? 'not set' }}</p>

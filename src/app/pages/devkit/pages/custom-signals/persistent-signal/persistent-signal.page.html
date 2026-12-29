@@ -11,8 +11,12 @@
 <section>
   <app-h2>Core Behavior</app-h2>
   <p>
-    The signal synchronizes with the chosen storage method—local storage, session storage, or cookies—immediately on initialization and with every update.
+    The signal synchronizes with the chosen storage method—local storage, session storage, or cookies—after the first render, and then with every update.
     The selected method can be accessed via the read-only <code>method</code> property.
+  </p>
+  <p>
+    Until the first render, including in constructors and <code>ngOnInit</code>, the signal holds its initial value. If
+    a new value is written to the signal before the first render, that value is kept and replaces the stored one.
   </p>
   <app-code-example [data]="PersistentSignalExampleData" heading="Basic Persistent Signal" initialTab="ts" />
 </section>
@@ -40,6 +44,10 @@
     <li><code>path</code>: Scope of the cookie path.</li>
   </ul>
   <p>
+    If both <code>expires</code> and <code>maxAge</code> are set, <code>maxAge</code> takes precedence. If neither is
+    set, the cookie is removed when the browser session ends.
+  </p>
+  <p>
     Additional cookie options are detailed in the
     <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie#write_a_new_cookie" target="_blank">MDN documentation</a>.
   </p>
@@ -53,4 +61,13 @@
     <code>serialize()</code> transforms a value to a string, while <code>deserialize()</code> converts it back.
   </p>
   <app-code-example [data]="PersistentSignalSerializationExampleData" heading="Persistent Signal with Serialization" />
+</section>
+
+<section>
+  <app-h2>Server-side rendering</app-h2>
+  <p>
+    The signal can be used with server-side rendering and prerendering. Storage is never accessed on the server, so the
+    page is rendered with the initial value. The stored value is loaded in the browser after the first render, which
+    means that the initial value may be visible for a brief moment.
+  </p>
 </section>

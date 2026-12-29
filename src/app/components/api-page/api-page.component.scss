@@ -25,7 +25,12 @@ app-api-page {
     right: 100%;
     color: rgb(var(--ard-danger-700));
   }
-  p ul {
+  // descriptions may contain lists and paragraphs, which are not valid inside of a <p>
+  .api-description {
+    line-height: 1.5;
+    padding-bottom: 1em;
+  }
+  .api-description ul {
     padding-bottom: 0;
   }
 }

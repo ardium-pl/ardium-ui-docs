@@ -1,0 +1,7 @@
+<div class="example-grid">
+  <ard-date-range-input [(value)]="range" />
+  <p class="preview">
+    Selected range:
+    <strong>{{ range()?.from | date:'dd/MM/yyyy' }} – {{ range()?.to | date:'dd/MM/yyyy' }}</strong>
+  </p>
+</div>

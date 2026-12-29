@@ -11,7 +11,7 @@
 <section>
   <app-h2>Using Checkboxes</app-h2>
   <p>
-    A checkbox can be bound with Angular forms using <code>[formControl]</code> or <code>[(selected)]</code>. The model
+    A checkbox can be bound with Angular forms using <code>[formControl]</code> or <code>[(value)]</code>. The model
     value is a boolean, while the component also exposes the richer <code>[state]</code> API for the special
     <code>unselected</code>, <code>indeterminate</code>, and <code>selected</code> states.
   </p>
@@ -19,9 +19,8 @@
   <ul>
     <li><code>(select)</code> — fired when the checkbox becomes selected.</li>
     <li><code>(unselect)</code> — fired when the checkbox becomes unselected.</li>
-    <li><code>(selectedChange)</code> — emits the current boolean value.</li>
+    <li><code>(valueChange)</code> — emits the current boolean value.</li>
     <li><code>(stateChange)</code> — emits the current <code>CheckboxState</code>.</li>
-    <li><code>(change)</code> — aliases the boolean change event.</li>
   </ul>
 </section>
 
@@ -30,6 +29,12 @@
   <p>
     The checkbox has three visual states via the <code>[state]</code> input: <code>unselected</code>,
     <code>indeterminate</code>, and <code>selected</code>.
+  </p>
+  <p>
+    Clicking the checkbox changes its state, toggling between <code>unselected</code> and <code>selected</code> by
+    default. The <code>indeterminate</code> state is typically used to indicate a mixed selection state, such as when
+    some child items are selected and others are not. It can be set programmatically, but it is not a selectable state
+    by default. When an indeterminate checkbox is clicked, it will transition to the unselected state.
   </p>
   <p>
     In some cases, the meaning of the checked state is inverted. Use <code>[reverseSelected]</code> to flip the semantic
@@ -51,12 +56,73 @@
     <li><code>[readonly]</code> and <code>[disabled]</code> — disable interaction as usual for form controls.</li>
   </ul>
 
+  <app-h3>Colors</app-h3>
+  <p>
+    Use <code>[color]</code> to change the checkbox accent. The <code>none</code> and <code>currentColor</code> values
+    provide neutral and CSS-driven variants; the other values correspond to the standard Ardium UI semantic colors.
+  </p>
+  <table class="checkbox-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Color</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-checkbox [value]="true" color="none" readonly /></td>
+        <td><code>none</code></td>
+        <td>Neutral checkbox styling without a semantic accent.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="primary" readonly /></td>
+        <td><code>primary</code></td>
+        <td>Primary application accent; the default color.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="secondary" readonly /></td>
+        <td><code>secondary</code></td>
+        <td>Secondary application accent.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="danger" readonly /></td>
+        <td><code>danger</code></td>
+        <td>Red danger or destructive action accent.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="warn" readonly /></td>
+        <td><code>warn</code></td>
+        <td>Warning accent, typically yellow or amber.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="success" readonly /></td>
+        <td><code>success</code></td>
+        <td>Positive or successful action accent.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="info" readonly /></td>
+        <td><code>info</code></td>
+        <td>Informational blue accent.</td>
+      </tr>
+      <tr>
+        <td><ard-checkbox [value]="true" color="currentColor" readonly /></td>
+        <td><code>currentColor</code></td>
+        <td>Uses the surrounding CSS <code>color</code> value.</td>
+      </tr>
+    </tbody>
+  </table>
+
   <app-h3>Customizing with templates</app-h3>
   <p>
     The default icon can be replaced with a custom Angular template. Use <code>ng-template</code> marked with
     <code>ard-checkbox-tmp</code> directive, and the template receives the current <code>selected</code> state.
   </p>
   <app-code-example [data]="CheckboxTemplateExampleData" heading="Custom checkbox template" />
+  <p>
+    The icon can also be replaced with a custom component at the provider level. Use
+    <code>provideCheckboxDefaults</code> to set a custom component for all checkboxes in the application.
+  </p>
 </section>
 
 <section>

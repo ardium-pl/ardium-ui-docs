@@ -1,0 +1,16 @@
+<ard-select [options]="colors" [(value)]="selectedColor">
+  <ng-template ard-option-tmp let-item="item">
+    <div class="color-row">
+      <span class="swatch" [class]="'swatch ' + item.itemData.swatchClass"></span>
+      <span class="label">{{ item.label }}</span>
+      <code class="hex">{{ item.value }}</code>
+    </div>
+  </ng-template>
+
+  <ng-template ard-value-tmp let-item="item">
+    <div class="color-row">
+      <span class="swatch" [class]="'swatch ' + item.itemData.swatchClass"></span>
+      <span class="label">{{ item.label }}</span>
+    </div>
+  </ng-template>
+</ard-select>

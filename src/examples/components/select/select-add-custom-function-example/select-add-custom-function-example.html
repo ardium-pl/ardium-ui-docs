@@ -1,0 +1,13 @@
+<div class="example-grid">
+  <ard-select
+    [options]="owners"
+    valueFrom="id"
+    labelFrom="name"
+    searchable
+    [addCustom]="createOwner"
+    placeholder="Select owner or add new"
+    [(value)]="selectedOwner"
+  />
+
+  <p class="preview">Selected owner ID: <strong>{{ selectedOwner() }}</strong></p>
+</div>

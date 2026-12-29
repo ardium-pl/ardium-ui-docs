@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.circle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 1rem;
+}
+
+.item {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+p {
+  margin: 0;
+}

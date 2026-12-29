@@ -1,0 +1,202 @@
+<app-introduction pageTitle="Checkbox List">
+  <p>
+    Checkbox List allows selecting multiple options from a structured list. It supports custom value/label mapping,
+    item-level disabling, custom templates, and optional compact layout.
+  </p>
+  <app-code-example [data]="CheckboxListBasicExampleData" heading="Checkbox list overview" [isCodeShown]="false" />
+</app-introduction>
+
+<app-prerequisites moduleName="ArdiumCheckboxListModule" [styles]="['checkbox', 'checkbox-list']" />
+
+<section>
+  <app-h2>Using checkbox lists</app-h2>
+  <p>
+    The component works with <code>[(value)]</code>, where the value is an array containing selected option values.
+    Provide options through <code>[options]</code> and each selected item is toggled independently.
+  </p>
+  <p>
+    Checkbox list also supports Reactive Forms with <code>[formControl]</code> and <code>formControlName</code> as well
+    as Signal Forms with the NgControl directive.
+  </p>
+  <app-code-example [data]="CheckboxListBasicExampleData" heading="Basic multi-select list" />
+</section>
+
+<section>
+  <app-h2>Mapping custom option structures</app-h2>
+  <p>
+    If your option objects use custom field names, map them using <code>[valueFrom]</code>, <code>[labelFrom]</code>,
+    and <code>[disabledFrom]</code>.
+  </p>
+  <p>
+    Those inputs accept a string path to the property in the option object. For example,
+    <code>valueFrom="id"</code> will use the <code>id</code> property of each option object as the value for Similarly,
+    <code>labelFrom="name"</code> will use the <code>name</code> property for display labels, and
+    <code>disabledFrom="isDisabled"</code> will use the <code>isDisabled</code> property to determine if an option is
+    disabled. By default, the component expects options to have <code>value</code>, <code>label</code>, and
+    <code>disabled</code> properties.
+  </p>
+  <p>
+    The total selections can be limited with <code>[maxLength]</code> and the layout can be adjusted with
+    <code>[align]</code>.
+  </p>
+  <app-code-example [data]="CheckboxListValueFromExampleData" heading="valueFrom / labelFrom / disabledFrom" />
+</section>
+
+<section>
+  <app-h2>Styling checkbox lists</app-h2>
+  <p>
+    Checkbox List supports the standard component color set, alignment modes, and compact spacing for dense layouts.
+  </p>
+
+  <app-h3>Colors</app-h3>
+  <p>Color controls the accent of selected checkboxes in the list.</p>
+  <table class="checkbox-list-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Color</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="none" readonly />
+        </td>
+        <td><code>none</code></td>
+        <td>Neutral style without semantic emphasis.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="primary" readonly />
+        </td>
+        <td><code>primary</code></td>
+        <td>Default checkbox list accent color.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="secondary" readonly />
+        </td>
+        <td><code>secondary</code></td>
+        <td>Secondary accent for alternate emphasis.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="danger" readonly />
+        </td>
+        <td><code>danger</code></td>
+        <td>Used for destructive or critical actions.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="warn" readonly />
+        </td>
+        <td><code>warn</code></td>
+        <td>Used for warning-oriented contexts.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="success" readonly />
+        </td>
+        <td><code>success</code></td>
+        <td>Used for positive confirmation states.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="singlePreviewOptions" [value]="['sample']" color="info" readonly />
+        </td>
+        <td><code>info</code></td>
+        <td>Used for informational options.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Alignment</app-h3>
+  <p>Alignment controls item order and label justification within each row.</p>
+  <table class="checkbox-list-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Align</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="alignPreviewOptions" [value]="['alpha']" align="left-clumped" readonly />
+        </td>
+        <td><code>left-clumped</code></td>
+        <td>Checkbox on the left with label content grouped close to it.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="alignPreviewOptions" [value]="['alpha']" align="left-split" readonly />
+        </td>
+        <td><code>left-split</code></td>
+        <td>Checkbox on the left, while labels align toward the opposite edge.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="alignPreviewOptions" [value]="['alpha']" align="right-split" readonly />
+        </td>
+        <td><code>right-split</code></td>
+        <td>Checkbox on the right, with split alignment behavior.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="alignPreviewOptions" [value]="['alpha']" align="right-clumped" readonly />
+        </td>
+        <td><code>right-clumped</code></td>
+        <td>Checkbox on the right with label content grouped near it.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Compact mode</app-h3>
+  <p>Compact mode reduces row height and spacing for dense interfaces.</p>
+  <table class="checkbox-list-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Value</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="alignPreviewOptions" [value]="['alpha']" readonly />
+        </td>
+        <td><code>false</code></td>
+        <td>Standard spacing and item height.</td>
+      </tr>
+      <tr>
+        <td>
+          <ard-checkbox-list [options]="alignPreviewOptions" [value]="['alpha']" compact readonly />
+        </td>
+        <td><code>true</code></td>
+        <td>Reduced spacing and row height.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <app-h2>Customizing with templates</app-h2>
+  <p>
+    You can customize the checkbox icon via <code>ard-checkbox-tmp</code> and item labels via
+    <code>ard-label-tmp</code>.
+  </p>
+  <app-code-example [data]="CheckboxListTemplatesExampleData" heading="Checkbox and label templates" />
+  <p>
+    The templates can also be substituted with a custom component at the provider level. Use
+    <code>provideCheckboxListDefaults</code> to set a custom component for all checkbox lists in the application.
+  </p>
+</section>
+
+<section>
+  <app-h2>Providing default values</app-h2>
+  <p>Use <code>provideCheckboxListDefaults</code> to configure application-wide default settings for Checkbox List.</p>
+  <app-code language="typescript" [code]="providingDefaultValuesExampleCode" styled />
+</section>

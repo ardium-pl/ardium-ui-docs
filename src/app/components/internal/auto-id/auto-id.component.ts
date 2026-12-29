@@ -38,7 +38,8 @@ export class AutoIdComponent implements AfterViewInit {
     if (this._wasViewInit) return;
 
     const el = this.elementRef.nativeElement;
-    const content = el.innerText.replace(/tag\x0A/, '');
+    // innerText is not available during prerendering
+    const content = (el.innerText ?? el.textContent ?? '').replace(/tag\x0A/, '');
     if (!content) return;
 
     this.idText.set(this._toKebab(content));

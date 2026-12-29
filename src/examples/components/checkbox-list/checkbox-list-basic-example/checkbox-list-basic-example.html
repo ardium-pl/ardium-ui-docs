@@ -1,0 +1,8 @@
+<div class="example-grid">
+  <ard-checkbox-list
+    [options]="options"
+    [(value)]="selected"
+  />
+
+  <p class="preview">Selected values: <strong>{{ selected().join(', ') || '-' }}</strong></p>
+</div>

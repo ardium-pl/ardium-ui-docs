@@ -1,0 +1,11 @@
+<div class="example-grid">
+  <ard-select [(value)]="selectedSize">
+    <ard-option value="xs">Extra small</ard-option>
+    <ard-option value="s">Small</ard-option>
+    <ard-option value="m">Medium</ard-option>
+    <ard-option value="l">Large</ard-option>
+    <ard-option value="xl" disabled>Extra large</ard-option>
+  </ard-select>
+
+  <p class="preview">Selected size: <strong>{{ selectedSize() }}</strong></p>
+</div>

@@ -1,0 +1,260 @@
+<app-introduction pageTitle="Select">
+  <p>
+    Select is a dropdown form control for picking one or many values. It supports primitives and object options,
+    searching, grouping, custom templates, and runtime option creation.
+  </p>
+  <app-code-example [data]="SelectBasicExampleData" heading="Select overview" [isCodeShown]="false" />
+</app-introduction>
+
+<app-prerequisites moduleName="ArdiumSelectModule" [styles]="['select']" />
+
+<section>
+  <app-h2>Basic usage</app-h2>
+  <p>
+    Pass options as objects with <code>value</code> and <code>label</code> fields. Use <code>[(value)]</code> for
+    two-way binding with the currently selected value.
+  </p>
+  <app-code-example [data]="SelectBasicExampleData" heading="Options with value/label and [(value)]" />
+</section>
+
+<section>
+  <app-h2>Defining options</app-h2>
+  <p>
+    Select can receive options in more than one shape. Use primitive values for the simplest setup, project option
+    elements for declarative markup, or map custom object fields when options come from application data.
+  </p>
+
+  <app-h3>Primitive values</app-h3>
+  <p>
+    When every option is a primitive value, pass a list directly through <code>[options]</code>. For a string list, each
+    string is used as both the option value and label.
+  </p>
+  <app-code-example [data]="SelectPrimitivesExampleData" heading="Primitive string options" />
+
+  <app-h3>Using ard-option components</app-h3>
+  <p>
+    Place <code>ard-option</code> elements inside <code>ard-select</code> when options belong in the template rather
+    than a separate data array. Set <code>value</code> for the selected value and <code>disabled</code> when needed;
+    inner text becomes the label.
+  </p>
+  <app-code-example [data]="SelectComponentsExampleData" heading="Declarative ard-option elements" />
+
+  <app-h3>Using custom object fields</app-h3>
+  <p>
+    Use <code>valueFrom</code>, <code>labelFrom</code>, and <code>disabledFrom</code> when your options use property
+    names other than <code>value</code>, <code>label</code>, and <code>disabled</code>.
+  </p>
+  <p>
+    <code>invertDisabled</code> flips the disabled mapping result, which is useful when your data stores an
+    active/available flag instead of a disabled flag.
+  </p>
+  <app-code-example [data]="SelectValueMappingExampleData" heading="valueFrom / labelFrom / disabledFrom" />
+
+  <app-h4>Using compareWith</app-h4>
+  <p>
+    Use <code>compareWith</code> when selected values are object references. It lets Select compare objects by stable
+    fields (for example id) instead of strict reference equality.
+  </p>
+  <app-code language="typescript" [code]="compareWithExampleCode" styled />
+  <app-code language="xml" [code]="compareWithTemplateExampleCode" styled />
+</section>
+
+<section>
+  <app-h2>Searching options</app-h2>
+  <p>
+    Enable searching with <code>[searchable]</code>. Customize empty-state text via <code>[noItemsFoundText]</code>,
+    control case matching via <code>[searchCaseSensitive]</code>, and override search behavior with
+    <code>[searchFn]</code>.
+  </p>
+  <p>
+    The example below lets you toggle case sensitivity and switch between three search functions: default
+    <code>ArdSearchFunction.byLabel</code>, built-in <code>ArdSearchFunction.byLabelAndValue</code>, and a fully custom
+    function.
+  </p>
+  <app-code-example [data]="SelectSearchExampleData" heading="Interactive search configuration" />
+</section>
+
+<section>
+  <app-h2>Styling Select</app-h2>
+  <p>Styling is controlled by appearance, variant, and compact mode.</p>
+
+  <app-h3>Appearances</app-h3>
+  <table class="select-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Appearance</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" appearance="filled" /></td>
+        <td><code>filled</code></td>
+        <td>Filled field background with stronger visual weight.</td>
+      </tr>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" appearance="outlined" /></td>
+        <td><code>outlined</code></td>
+        <td>Outlined field style. This is the default.</td>
+      </tr>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" appearance="transparent" /></td>
+        <td><code>transparent</code></td>
+        <td>Minimal field treatment with transparent base.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Variants</app-h3>
+  <table class="select-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Variant</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" variant="rounded" /></td>
+        <td><code>rounded</code></td>
+        <td>Slightly rounded corners (default).</td>
+      </tr>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" variant="pill" /></td>
+        <td><code>pill</code></td>
+        <td>Fully rounded ends.</td>
+      </tr>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" variant="sharp" /></td>
+        <td><code>sharp</code></td>
+        <td>Square corner style.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-h3>Compact mode</app-h3>
+  <table class="select-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Value</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" /></td>
+        <td><code>false</code></td>
+        <td>Default height and spacing.</td>
+      </tr>
+      <tr>
+        <td><ard-select [options]="stylePreviewOptions" value="beta" compact /></td>
+        <td><code>true</code></td>
+        <td>Reduced control height and tighter spacing.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <app-h2>Multiselect mode</app-h2>
+  <p>
+    Enable multi-selection with <code>[multiselectable]</code>. Use <code>[maxLength]="5"</code> to cap selected items
+    and <code>[itemDisplayLimit]="3"</code> to collapse long chip lists.
+  </p>
+  <p>
+    Additional multiselect-related options include <code>[hideSelected]</code>, <code>[noBackspaceClear]</code>,
+    <code>[keepSearchAfterSelect]</code>, and <code>sortMultipleValues</code> (configurable in defaults).
+  </p>
+  <app-code-example [data]="SelectMultiselectExampleData" heading="Basic multiselect with limits" />
+</section>
+
+<section>
+  <app-h2>Adding custom options</app-h2>
+  <p>
+    Set <code>[addCustom]</code> to allow options not present in the current data set. You can pass
+    <code>true</code> for default behavior or a custom function to shape the created value.
+  </p>
+  <p>A custom add function may return a plain value, a <code>Promise</code>, or an <code>Observable</code>.</p>
+  <app-code-example [data]="SelectAddCustomBooleanExampleData" heading="Default addCustom behavior" />
+  <app-code-example [data]="SelectAddCustomFunctionExampleData" heading="addCustom with a custom function" />
+</section>
+
+<section>
+  <app-h2>Emitted events</app-h2>
+  <p>Select emits events for value updates, interaction state, list operations, and scrolling:</p>
+  <ul>
+    <li><code>valueChange</code>: fires when current value changes.</li>
+    <li><code>add</code>: fires when item(s) are selected.</li>
+    <li><code>failedToAdd</code>: fires when selected item(s) cannot be added (for example maxLength reached).</li>
+    <li><code>remove</code>: fires when item(s) are unselected.</li>
+    <li><code>clear</code>: fires when selection is cleared.</li>
+    <li><code>open</code> and <code>close</code>: fire when dropdown state changes.</li>
+    <li><code>focus</code> and <code>blur</code>: standard focus lifecycle events.</li>
+    <li><code>scroll</code> and <code>scrollToEnd</code>: fire on panel scrolling interactions.</li>
+  </ul>
+  <app-code-example [data]="SelectEmittedEventsExampleData" heading="Real-time event log" [isCodeShown]="false" />
+</section>
+
+<section>
+  <app-h2>Grouping options</app-h2>
+  <p>
+    Group options with <code>[groupLabelFrom]</code> and control group disabled state with
+    <code>[groupDisabledFrom]</code>.
+  </p>
+  <p>Toggle <code>[noGroupActions]</code> to disable selecting entire groups at once.</p>
+  <app-code-example [data]="SelectGroupingOptionsExampleData" heading="Grouped options and group actions" />
+</section>
+
+<section>
+  <app-h2>Custom value and option templates</app-h2>
+  <p>
+    Use <code>ard-option-tmp</code> and <code>ard-value-tmp</code> to fully customize dropdown rows and selected value
+    rendering.
+  </p>
+  <app-code-example [data]="SelectColorTemplatesExampleData" heading="Color options with custom templates" />
+</section>
+
+<section>
+  <app-h2>Custom prefix and suffix</app-h2>
+  <p>
+    Project custom content with <code>ard-prefix-tmp</code> and <code>ard-suffix-tmp</code> to enrich the control with
+    icons, shortcuts, or unit labels.
+  </p>
+  <app-code-example [data]="SelectPrefixSuffixExampleData" heading="Prefix and suffix templates" />
+</section>
+
+<section>
+  <app-h2>Providing default values</app-h2>
+  <p>Use <code>provideSelectDefaults</code> to define application-wide defaults for Select behavior and appearance.</p>
+  <app-code language="typescript" [code]="providingDefaultValuesExampleCode" styled />
+
+  <app-h3>Custom dropdown arrow</app-h3>
+  <p>
+    You can provide a custom dropdown arrow component through <code>provideSelectDefaults</code>. This live example
+    replaces only the arrow; loading, options, placeholders, and all other templates keep their defaults.
+  </p>
+  <app-code-example [data]="SelectCustomDropdownArrowExampleData" heading="Custom dropdown arrow component" />
+</section>
+
+<section>
+  <app-h2>Keyboard controls</app-h2>
+  <p>Select supports the following keyboard interactions:</p>
+
+  <app-keyboard-interactions
+    [interactions]="[
+      { keys: 'Enter', description: 'Select the highlighted option, add a custom option, or open the dropdown when no action is available' },
+      { keys: 'Space', description: 'Open the dropdown when it is closed' },
+      { keys: 'ArrowDown', description: 'Open the dropdown and highlight the next available option' },
+      { keys: 'ArrowUp', description: 'When open, highlight the previous available option' },
+      { keys: 'LeftShift+ArrowDown, LeftShift+ArrowUp', description: 'Extend highlighting across multiple options in multiselect mode' },
+      { keys: 'Escape', description: 'Close the dropdown and clear highlighted options' },
+      { keys: 'Home', description: 'When the search cursor is at the start, highlight the first available option' },
+      { keys: 'End', description: 'When the search cursor is at the end, highlight the last available option' },
+      { keys: 'Backspace, Delete', description: 'Clear the last selected item or all items when clearable and no search text is entered' },
+      { keys: 'LeftCtrl+A', description: 'Highlight all available options' }
+    ]"
+  />
+</section>

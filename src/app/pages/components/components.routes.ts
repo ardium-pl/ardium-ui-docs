@@ -6,9 +6,16 @@ import { ButtonGroupStylingData } from './pages/button-group/styling-data';
 import { ButtonApiData } from './pages/button/api-data';
 import { ButtonPage } from './pages/button/button.page';
 import { ButtonStylingData } from './pages/button/styling-data';
+import { CheckboxListApiData } from './pages/checkbox-list/api-data';
+import { CheckboxListPage } from './pages/checkbox-list/checkbox-list.page';
+import { CheckboxListStylingData } from './pages/checkbox-list/styling-data';
 import { CheckboxApiData } from './pages/checkbox/api-data';
 import { CheckboxPage } from './pages/checkbox/checkbox.page';
 import { CheckboxStylingData } from './pages/checkbox/styling-data';
+import { DateInputApiData } from './pages/date-input/api-data';
+import { DateInputPage } from './pages/date-input/date-input.page';
+import { DateInputExceptionsData } from './pages/date-input/exceptions-data';
+import { DateInputStylingData } from './pages/date-input/styling-data';
 import { DialogApiData } from './pages/dialog/api-data';
 import { DialogPage } from './pages/dialog/dialog.page';
 import { DividerApiData } from './pages/divider/api-data';
@@ -25,6 +32,9 @@ import { ComponentsHomePage } from './pages/home/home.page';
 import { IconButtonApiData } from './pages/icon-button/api-data';
 import { IconButtonPage } from './pages/icon-button/icon-button.page';
 import { IconButtonStylingData } from './pages/icon-button/styling-data';
+import { InputApiData } from './pages/input/api-data';
+import { InputPage } from './pages/input/input.page';
+import { InputStylingData } from './pages/input/styling-data';
 import { KbdApiData } from './pages/kbd/api-data';
 import { KbdExceptionsData } from './pages/kbd/exceptions-data';
 import { KbdPage } from './pages/kbd/kbd.page';
@@ -36,6 +46,20 @@ import { ProgressBarApiData } from './pages/progress-bar/api-data';
 import { ProgressBarExceptionsData } from './pages/progress-bar/exceptions-data';
 import { ProgressBarPage } from './pages/progress-bar/progress-bar.page';
 import { ProgressBarStylingData } from './pages/progress-bar/styling-data';
+import { ProgressCircleApiData } from './pages/progress-circle/api-data';
+import { ProgressCirclePage } from './pages/progress-circle/progress-circle.page';
+import { ProgressCircleStylingData } from './pages/progress-circle/styling-data';
+import { RadioApiData } from './pages/radio/api-data';
+import { RadioPage } from './pages/radio/radio.page';
+import { RadioStylingData } from './pages/radio/styling-data';
+import { SegmentApiData } from './pages/segment/api-data';
+import { SegmentExceptionsData } from './pages/segment/exceptions-data';
+import { SegmentPage } from './pages/segment/segment.page';
+import { SegmentStylingData } from './pages/segment/styling-data';
+import { SelectApiData } from './pages/select/api-data';
+import { SelectExceptionsData } from './pages/select/exceptions-data';
+import { SelectPage } from './pages/select/select.page';
+import { SelectStylingData } from './pages/select/styling-data';
 import { SliderApiData } from './pages/slider/api-data';
 import { SliderExceptionsData } from './pages/slider/exceptions-data';
 import { SliderPage } from './pages/slider/slider.page';
@@ -116,10 +140,15 @@ export const componentRouteData = () => [
     'assets/checkbox.png',
     'Form Elements'
   ),
-  createUnderConstruction(
+  createPageRoute(
     'checkbox-list',
     'Checkbox List',
     'Allows the user to select multiple items from a list.',
+    CheckboxListPage,
+    CheckboxListApiData,
+    undefined,
+    CheckboxListStylingData,
+    undefined,
     'Form Elements'
   ),
   createUnderConstruction('chips', 'Chips', 'Presents a piece of text as a small, contained element.', 'Data Display'),
@@ -181,10 +210,15 @@ export const componentRouteData = () => [
     'Form Elements'
   ),
   createUnderConstruction('icon', 'Icon', 'Renders a specified Material Icon.', 'Data Display'),
-  createUnderConstruction(
+  createPageRoute(
     'input',
     'Input',
     'A basic text input field.',
+    InputPage,
+    InputApiData,
+    undefined,
+    InputStylingData,
+    undefined,
     'Form Elements'
   ),
   createUnderConstruction('autocomplete-input', 'Autocomplete Input', 'Text input with autocomplete and suggestion options.', 'Form Elements'),
@@ -200,7 +234,14 @@ export const componentRouteData = () => [
     'Form Elements'
   ),
   createUnderConstruction('hex-input', 'Hex Input', 'Text field for inputing hexadecimal strings.', 'Form Elements'),
-  createUnderConstruction('date-input', 'Date Input', 'Text field and calendar combined into one.', 'Form Elements'),
+  createPageRoute('date-input', 'Date Input', 'Text field and calendar combined into one.',
+    DateInputPage,
+    DateInputApiData,
+    DateInputExceptionsData,
+    DateInputStylingData,
+    undefined,
+    'Form Elements'
+  ),
   createUnderConstruction('password-input', 'Password Input', 'Text field for inputing passwords.', 'Form Elements'),
   createPageRoute(
     'progress-bar',
@@ -213,13 +254,48 @@ export const componentRouteData = () => [
     undefined,
     'Feedback'
   ),
-  createUnderConstruction('progress-circle', 'Progress Circle', 'A circular progress indicator.', 'Feedback'),
-  createUnderConstruction('radio', 'Radio Button', 'Allows user to select one option from a group.', 'Form Elements'),
-  createUnderConstruction('segment', 'Segment', 'A group of on/off toggles.', 'Form Elements'),
-  createUnderConstruction(
+  createPageRoute(
+    'progress-circle',
+    'Progress Circle',
+    'A circular progress indicator.',
+    ProgressCirclePage,
+    ProgressCircleApiData,
+    undefined,
+    ProgressCircleStylingData,
+    undefined,
+    'Feedback'
+  ),
+  createPageRoute(
+    'radio',
+    'Radio Button',
+    'Allows user to select one option from a group.',
+    RadioPage,
+    RadioApiData,
+    undefined,
+    RadioStylingData,
+    undefined,
+    'Form Elements'
+  ),
+  createPageRoute(
+    'segment',
+    'Segment',
+    'A group of selectable options for single or multiple selection.',
+    SegmentPage,
+    SegmentApiData,
+    SegmentExceptionsData,
+    SegmentStylingData,
+    undefined,
+    'Form Elements'
+  ),
+  createPageRoute(
     'select',
     'Select',
     'Allows user to select one or more options using a dropdown.',
+    SelectPage,
+    SelectApiData,
+    SelectExceptionsData,
+    SelectStylingData,
+    undefined,
     'Form Elements'
   ),
   createUnderConstruction(

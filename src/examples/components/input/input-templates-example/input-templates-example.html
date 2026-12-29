@@ -1,0 +1,17 @@
+<div class="example-grid">
+  <ard-input [(value)]="amount" placeholder="Amount">
+    <ng-template ard-prefix-tmp>
+      <span class="tag">$</span>
+    </ng-template>
+
+    <ng-template ard-suffix-tmp>
+      <span class="tag">USD</span>
+    </ng-template>
+  </ard-input>
+
+  <ard-input [(value)]="query" placeholder="Search components">
+    <ng-template ard-placeholder-tmp let-placeholder>
+      <span class="custom-placeholder">{{ placeholder }}...</span>
+    </ng-template>
+  </ard-input>
+</div>

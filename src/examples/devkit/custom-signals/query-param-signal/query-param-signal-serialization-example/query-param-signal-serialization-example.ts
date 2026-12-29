@@ -15,9 +15,6 @@ export class QueryParamSignalSerializationExample {
     paramName: 'accepts-terms',
     serialize: v => (v === null ? null : String(v)),
     deserialize: v => v === 'true',
+    nonNullable: true,
   });
-
-  get queryParams() {
-    return window.location.search;
-  }
 }

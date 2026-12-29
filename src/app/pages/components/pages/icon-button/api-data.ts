@@ -64,7 +64,7 @@ export const IconButtonApiData: ApiPageData = {
         {
           selector: null,
           description:
-            'The content to be displayed inside the button. Note that the button content wrapper uses flexbox to display its items.',
+            'The content projected directly inside the button element.',
         },
       ],
     },

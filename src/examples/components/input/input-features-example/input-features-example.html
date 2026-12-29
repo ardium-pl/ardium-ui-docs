@@ -1,0 +1,21 @@
+<div class="example-grid">
+  <ard-input
+    [(value)]="title"
+    placeholder="Auto-trim on blur"
+    clearable
+    autoTrim
+    maxLength="40"
+  />
+
+  <ard-input
+    placeholder="Read-only aligned right"
+    value="Read only sample"
+    readonly
+    alignText="right"
+  />
+
+  <p class="preview">
+    Trimmed value preview:
+    <strong>{{ title() || '-' }}</strong>
+  </p>
+</div>

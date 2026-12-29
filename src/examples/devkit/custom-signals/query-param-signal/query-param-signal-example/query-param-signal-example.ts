@@ -15,8 +15,4 @@ export class QueryParamSignalExample {
   clearSignal() {
     this.favoriteColor.clear();
   }
-
-  get queryParams() {
-    return window.location.search;
-  }
 }

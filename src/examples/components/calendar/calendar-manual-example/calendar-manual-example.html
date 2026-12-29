@@ -1,0 +1,7 @@
+<div class="example-grid">
+  <ard-date-input #dateInput [(value)]="selectedDate" [(isOpen)]="isOpen" />
+  <div class="actions">
+    <button (click)="dateInput.open()">Open</button>
+    <button (click)="dateInput.close()">Close</button>
+  </div>
+</div>

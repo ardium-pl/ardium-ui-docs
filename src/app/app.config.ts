@@ -1,13 +1,18 @@
-import { ApplicationConfig } from '@angular/core';
+import { registerLocaleData } from '@angular/common';
+import localePl from '@angular/common/locales/pl';
+import { ApplicationConfig, LOCALE_ID } from '@angular/core';
+import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
-
 import { provideBreakpoints } from '@ardium-pl/ui';
 import { provideHighlightOptions } from 'ngx-highlightjs';
 import { routes } from './app.routes';
 
+registerLocaleData(localePl, 'pl-PL');
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
+    provideClientHydration(withEventReplay()),
     provideHighlightOptions({
       coreLibraryLoader: () => import('highlight.js/lib/core'),
       languages: {
@@ -18,5 +23,6 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideBreakpoints(),
+    { provide: LOCALE_ID, useValue: 'pl-PL' },
   ],
 };

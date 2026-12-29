@@ -1,0 +1,18 @@
+ard-select {
+  width: 25rem;
+  margin-top: 1rem;
+}
+
+table {
+  max-width: 25rem;
+}
+
+button {
+  margin-top: 0.875rem;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: max-content 1fr;
+}

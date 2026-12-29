@@ -22,6 +22,14 @@
 </section>
 
 <section>
+  <app-h2>Building URLs from segments</app-h2>
+  <p>
+    Every method accepts the URL either as a string or as an array of strings and numbers. Array elements are joined
+    with slashes, so <code>['users', 5, 'posts']</code> becomes <code>users/5/posts</code>.
+  </p>
+</section>
+
+<section>
   <app-h2>Why create a custom HTTP Service?</app-h2>
   <p>
     The newly created HTTP Service should be used exactly the same as the native <code>HttpClient</code>. All the same

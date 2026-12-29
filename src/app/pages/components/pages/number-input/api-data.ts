@@ -20,7 +20,7 @@ export const NumberInputApiData: ApiPageData = {
         'Form-field compatible number input component with support for Angular forms, optional increment and decrement buttons, configurable decimal handling, min/max enforcement, and projected prefix, suffix, and placeholder templates.',
       inputs: [
         {
-          name: 'inputId',
+          name: 'htmlId',
           type: 'Nullable<string>',
           description:
             'Optional id applied to the internal <code>input</code> element. This is useful for connecting labels or accessibility attributes.',
@@ -168,8 +168,8 @@ export const NumberInputApiData: ApiPageData = {
         {
           name: 'change',
           type: 'number | null',
-          description:
-            'Emitted whenever the component commits a value change, including typing, blur normalization, and quick-change button interactions.',
+          description: 'Deprecated. Use <code>valueChange</code> instead.',
+          deprecated: true,
         },
         {
           name: 'clear',

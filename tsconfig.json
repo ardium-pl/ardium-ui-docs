@@ -22,6 +22,8 @@
       "ES2022",
       "dom"
     ],
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@components": [
         "src/app/components/index"

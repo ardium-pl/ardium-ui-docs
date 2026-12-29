@@ -72,7 +72,7 @@ export const CheckboxApiData: ApiPageData = {
       ],
       twoWayBindings: [
         {
-          name: 'selected',
+          name: 'value',
           type: 'boolean',
           description:
             'Boolean value of the checkbox. This two-way binding is synchronized with the component change events.',
@@ -93,7 +93,8 @@ export const CheckboxApiData: ApiPageData = {
         {
           name: 'change',
           type: 'boolean',
-          description: 'Alias event emitted for boolean value changes.',
+          description: 'Deprecated. Use <code>valueChange</code> instead.',
+          deprecated: true,
         },
       ],
       templates: [

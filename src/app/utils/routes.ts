@@ -46,6 +46,7 @@ export function createPageRoute<T>(
       { path: 'api', component: ApiPageComponent, data: apiData },
       { path: 'styling', component: StylingPageComponent, data: stylingData },
       { path: 'exceptions', component: ExceptionsPageComponent, data: exceptionsData },
+      { path: '', pathMatch: 'full', redirectTo: 'overview' },
       { path: '**', redirectTo: 'overview' },
     ],
   };

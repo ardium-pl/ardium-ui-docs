@@ -8,7 +8,7 @@
       <code>{{ item.name }}</code>
     </app-h3>
     @if (item.description) {
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     }
     <p>
       Exports: @if (isString(item.exports)) {
@@ -34,7 +34,7 @@
       <code>{{ item.name }}</code>
     </app-h3>
     @if (item.description) {
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     }
     <p>
       Selector: <code>{{ item.selector }}</code>
@@ -66,7 +66,7 @@
     @for (template of item.templates; track template.name) {
     <app-h5 [idPrefix]="item.name + 'template'">{{ template.name }}</app-h5>
     @if (template.description) {
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     }
     <p>
       Selector: <code>{{ item.selector }}</code>
@@ -102,7 +102,7 @@
             }
           </td>
           <td>
-            <p [innerHTML]="child.description"></p>
+            <div class="api-description" [innerHTML]="child.description"></div>
           </td>
         </tr>
         }
@@ -121,7 +121,7 @@
       <code>{{ item.name }}</code>
     </app-h3>
     @if (item.description) {
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     }
     <p>
       Selector: <code>{{ item.selector }}</code>
@@ -160,7 +160,7 @@
     <app-h3>
       <code>{{ item.name }}</code>
     </app-h3>
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     <p>
       Selector: <code>{{ item.selector }}</code>
     </p>
@@ -230,7 +230,7 @@
     <app-h3>
       <code>{{ item.name }}</code>
     </app-h3>
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     <app-code [code]="item.definition" language="typescript" styled />
     @if (item.typeParams?.length) {
     <ng-template
@@ -254,7 +254,7 @@
     <app-h3>
       <code>{{ item.name }}</code>
     </app-h3>
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     <app-code [code]="item.definition" language="typescript" styled />
   </div>
   }
@@ -267,7 +267,7 @@
     <app-h3>
       <code>{{ item.name }}</code>
     </app-h3>
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     <p>
       Requires a value of type
       <a (click)="scrollTo('#' + item.type)">
@@ -303,7 +303,7 @@
           <code>{{ input.type }}</code>
         </td>
         <td>
-          <p [innerHTML]="input.description"></p>
+          <div class="api-description" [innerHTML]="input.description"></div>
           <p>
             @if (input.required) { Required. } @else if (input.default) { Optional. Defaults to
             <code [innerHTML]="input.default"></code>. }
@@ -338,7 +338,7 @@
           <code>{{ input.type }}</code>
         </td>
         <td>
-          <p [innerHTML]="input.description"></p>
+          <div class="api-description" [innerHTML]="input.description"></div>
           <p>
             @if (input.required) { Required. } @else if (input.default) { Optional. Defaults to
             <code [innerHTML]="input.default"></code>. }
@@ -373,7 +373,7 @@
           <code>{{ output.type }}</code>
         </td>
         <td>
-          <p [innerHTML]="output.description"></p>
+          <div class="api-description" [innerHTML]="output.description"></div>
         </td>
       </tr>
       }
@@ -416,7 +416,7 @@
           <code>{{ param.type }}</code>
         </td>
         <td>
-          <p [innerHTML]="param.description"></p>
+          <div class="api-description" [innerHTML]="param.description"></div>
           <p>
             @if (param.required) { Required. } @else if (param.required === false) { Optional. Defaults to
             <code [innerHTML]="param.default"></code> @if (param.isMergedObject) { (merged with provided object) }. }
@@ -466,7 +466,7 @@
           <code>{{ property.type }}</code>
         </td>
         <td>
-          <p [innerHTML]="property.description"></p>
+          <div class="api-description" [innerHTML]="property.description"></div>
         </td>
       </tr>
       }
@@ -475,7 +475,7 @@
 </ng-template>
 
 <ng-template #functionTable let-item let-headingType="headingType" let-prefix="prefix">
-  <p [innerHTML]="item.description"></p>
+  <div class="api-description" [innerHTML]="item.description"></div>
   @if (item.typeParams?.length) {
   <ng-template
     [ngTemplateOutlet]="paramsTable"
@@ -513,7 +513,7 @@
       Extends: <code>{{ item.extends }} </code>
     </p>
     }
-    <p [innerHTML]="item.description"></p>
+    <div class="api-description" [innerHTML]="item.description"></div>
     @if (item.typeParams?.length) {
     <ng-template
       [ngTemplateOutlet]="paramsTable"

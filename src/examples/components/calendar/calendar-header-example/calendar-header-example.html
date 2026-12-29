@@ -1,0 +1,16 @@
+<ard-date-input [(value)]="selectedDate">
+  <ng-template
+    ard-header-tmp
+    let-year="year"
+    let-month="month"
+    let-prevMonth="prevMonth"
+    let-nextMonth="nextMonth"
+    let-openYearsView="openYearsView"
+  >
+    <div class="custom-header">
+      <button type="button" (click)="prevMonth()" aria-label="Previous month">‹</button>
+      <button type="button" class="title" (click)="openYearsView()">{{ month + 1 }}/{{ year }}</button>
+      <button type="button" (click)="nextMonth()" aria-label="Next month">›</button>
+    </div>
+  </ng-template>
+</ard-date-input>

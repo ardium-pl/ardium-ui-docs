@@ -1,0 +1,19 @@
+<div class="controls">
+  <ard-radio-group [(value)]="searchMode" orientation="horizontal">
+    <ard-radio value="default">Default: byLabel</ard-radio>
+    <ard-radio value="labelAndValue">Built-in: byLabelAndValue</ard-radio>
+    <ard-radio value="custom">Custom function (label starts with search term)</ard-radio>
+  </ard-radio-group>
+</div>
+
+<ard-select
+  [options]="options"
+  valueFrom="value"
+  labelFrom="label"
+  searchable
+  [searchFn]="selectedSearchFn()"
+  noItemsFoundText="No city matched your query"
+  [(value)]="selectedCity"
+/>
+
+<p class="preview">Selected city code: <strong>{{ selectedCity() }}</strong></p>

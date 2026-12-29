@@ -1,0 +1,16 @@
+<div class="controls">
+  <ard-checkbox [(value)]="noGroupActions" label="Disable group actions" />
+</div>
+
+<ard-select
+  [options]="users"
+  valueFrom="id"
+  labelFrom="name"
+  groupLabelFrom="team"
+  groupDisabledFrom="teamDisabled"
+  [noGroupActions]="noGroupActions()"
+  multiselectable
+  [(value)]="selectedUsers"
+/>
+
+<p class="preview">Selected IDs: <strong>{{ selectedUsers().join(', ') || '-' }}</strong></p>

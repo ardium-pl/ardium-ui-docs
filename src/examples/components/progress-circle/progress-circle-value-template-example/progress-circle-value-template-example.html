@@ -1,0 +1,17 @@
+<div class="example-grid">
+  <ard-progress-circle
+    [value]="done()"
+    [max]="total()"
+    variant="ring"
+    appearance="transparent"
+    color="success"
+  >
+    <ng-template
+      ard-value-tmp
+      let-value="value"
+      let-max="max"
+    >
+      <span class="value-text">{{ value }}/{{ max }}</span>
+    </ng-template>
+  </ard-progress-circle>
+</div>

@@ -96,3 +96,12 @@
   </p>
   <p>Throttling is configured during listener registration using the options object.</p>
 </section>
+
+<section>
+  <app-h2>Server-side rendering</app-h2>
+  <p>
+    The service can be used with server-side rendering and prerendering. There is no viewport on the server, so elements
+    are not measured and no events are listened to. The <code>position</code> and <code>viewportRelation</code> signals
+    return <code>undefined</code>, and <code>isInViewport</code> returns <code>false</code>.
+  </p>
+</section>

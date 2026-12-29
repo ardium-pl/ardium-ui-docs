@@ -1,0 +1,12 @@
+<div class="example-grid">
+  <ard-select
+    [options]="apiItems"
+    valueFrom="id"
+    labelFrom="title"
+    disabledFrom="isActive"
+    invertDisabled
+    [(value)]="selectedId"
+  />
+
+  <p class="preview">Selected ID: <strong>{{ selectedId() ?? '-' }}</strong></p>
+</div>

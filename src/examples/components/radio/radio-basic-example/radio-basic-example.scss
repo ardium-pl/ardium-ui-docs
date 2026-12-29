@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+.example-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+ard-radio-group {
+  flex-direction: column;
+}
+
+.preview {
+  margin: 0;
+}

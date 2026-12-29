@@ -87,3 +87,12 @@
     (<code>"utf-8"</code> by default)
   </p>
 </section>
+
+<section>
+  <app-h2>Server-side rendering</app-h2>
+  <p>
+    Files can only be saved and requested in the browser. On the server, <code>isFileSystemAPISupported</code> returns
+    <code>false</code>, <code>saveAs</code> resolves to <code>false</code>, and <code>requestFileUpload</code> resolves
+    to <code>null</code>.
+  </p>
+</section>
