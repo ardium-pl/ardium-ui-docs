@@ -61,6 +61,11 @@
       [ngTemplateOutlet]="outputsTable"
       [ngTemplateOutletContext]="{ $implicit: item.outputs, prefix: item.name }"
     />
+    } @if (item.validationErrors?.length) {
+    <ng-template
+      [ngTemplateOutlet]="validationErrorsTable"
+      [ngTemplateOutletContext]="{ $implicit: item.validationErrors, prefix: item.name }"
+    />
     } @if (item.templates) {
     <app-h4 [idPrefix]="item.name">Customization Templates</app-h4>
     @for (template of item.templates; track template.name) {
@@ -147,6 +152,11 @@
     <ng-template
       [ngTemplateOutlet]="outputsTable"
       [ngTemplateOutletContext]="{ $implicit: item.outputs, prefix: item.name }"
+    />
+    } @if (item.validationErrors?.length) {
+    <ng-template
+      [ngTemplateOutlet]="validationErrorsTable"
+      [ngTemplateOutletContext]="{ $implicit: item.validationErrors, prefix: item.name }"
     />
     }
   </div>
@@ -374,6 +384,41 @@
         </td>
         <td>
           <div class="api-description" [innerHTML]="output.description"></div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</ng-template>
+
+<ng-template #validationErrorsTable let-tableData let-prefix="prefix">
+  <app-h4 [idPrefix]="prefix">Validation errors</app-h4>
+  <p>
+    Added to the form control when used with Reactive Forms or <code>ngModel</code>. In Signal Forms, define these rules
+    in the form schema, except for errors marked as reported in Signal Forms.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Error key</th>
+        <th>Error data</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (error of tableData; track error.name) {
+      <tr>
+        <td>
+          <code>{{ error.name }}</code>
+        </td>
+        <td>
+          <code>{{ error.type }}</code>
+        </td>
+        <td>
+          <div class="api-description" [innerHTML]="error.description"></div>
+          @if (error.inSignalForms) {
+          <p>Also reported in Signal Forms.</p>
+          }
         </td>
       </tr>
       }

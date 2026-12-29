@@ -32,6 +32,7 @@ export interface DirectiveData extends _Exportable {
   inputs?: InputData[];
   twoWayBindings?: InputData[];
   outputs?: OutputData[];
+  validationErrors?: ValidationErrorData[];
 }
 export interface ComponentData extends DirectiveData {
   contentChildren?: ContentChildData[];
@@ -75,6 +76,16 @@ export interface ParamData extends InputData {
   isMergedObject?: boolean;
 }
 export interface OutputData extends PropertyData {}
+/** An error reported by the component to the form it is used in. */
+export interface ValidationErrorData {
+  /** The key of the error in the `errors` object of the form control. */
+  name: string;
+  /** Type of the data stored under the error key. */
+  type: string;
+  description: string;
+  /** Whether the component also reports this error to Signal Forms. */
+  inSignalForms?: boolean;
+}
 export interface ContentChildData {
   selector: string | null;
   description: string;

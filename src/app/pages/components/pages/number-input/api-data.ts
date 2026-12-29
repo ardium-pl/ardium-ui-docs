@@ -183,6 +183,18 @@ export const NumberInputApiData: ApiPageData = {
             'Emitted after the increment or decrement quick-change buttons change the value. The payload contains the applied direction and the resulting numeric value.',
         },
       ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: number; actual: number }',
+          description: 'The value is lower than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: number; actual: number }',
+          description: 'The value is higher than <code>[max]</code>.',
+        },
+      ],
       templates: [
         {
           name: 'Placeholder Template',

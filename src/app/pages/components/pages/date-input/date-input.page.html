@@ -9,7 +9,7 @@
   <app-code-example [data]="CalendarDateInputExampleData" heading="Date Input overview" [isCodeShown]="false" />
 </app-introduction>
 
-<app-prerequisites moduleName="ArdiumDateInputModule" [styles]="['date-input', 'calendar']" />
+<app-prerequisites moduleName="ArdiumDateInputModule" [styles]="['inputs/date-input', 'form-field-frame', 'dropdown-panel', 'calendar', 'buttons/button', 'buttons/icon-button']" />
 
 <section>
   <app-h2>Using date input</app-h2>
@@ -120,13 +120,15 @@
   <app-h3>Using a filter function</app-h3>
   <p>
     Use <code>[filter]</code> for eligibility rules that cannot be described by a continuous minimum and maximum range.
-    The function receives each candidate Date and returns <code>true</code> when it may be selected or
-    <code>false</code>
-    when it must be disabled. Filtered dates are disabled in the calendar and cannot become the selected value.
+    The function receives each candidate Date and returns <code>true</code> when it must be disabled or
+    <code>false</code> when it may be selected. Filtered dates are disabled in the calendar and cannot be picked there.
+  </p>
+  <p>
+    Typed text is not checked against the filter, so a filtered date can still be typed in.
   </p>
   <p>
     Unlike <code>[min]</code> and <code>[max]</code>, a filter does not necessarily prevent the user from navigating
-    through pages that contain filtered dates. It is best suited to rules such as weekdays only, holidays, availability,
+    through pages that contain filtered dates. It is best suited to rules such as excluding weekends, holidays, availability,
     or other local conditions. Min/max bounds and filters can be combined when a page needs both an overall interval and
     additional date eligibility rules.
   </p>
@@ -264,6 +266,27 @@
     validation behavior, so product configuration should keep the value within the documented Sunday-to-Saturday range.
   </p>
   <app-code language="xml" [code]="firstWeekdayCode" styled />
+</section>
+
+<section>
+  <app-h2>Accepted date formats</app-h2>
+  <p>
+    Dates are displayed as day/month/year. By default, typed text is accepted in the following formats, using
+    <code>/</code>, <code>.</code>, or <code>-</code> as the separator:
+  </p>
+  <ul>
+    <li>Day, month, and year: <code>31/12/2025</code></li>
+    <li>
+      Year, month, and day: <code>2025-12-31</code>, including ISO strings with time such as
+      <code>2025-12-31T15:30:00</code>. The time is ignored.
+    </li>
+    <li>Day and month: <code>31/12</code>. Uses the current year.</li>
+    <li>Year: <code>2025</code>. Selects January 1st.</li>
+  </ul>
+  <p>
+    Years must have 4 digits. Any other text, as well as dates that do not exist, such as <code>31/02/2025</code>, sets
+    the value to <code>null</code>. To accept other formats, provide a custom <code>deserializeFn</code>.
+  </p>
 </section>
 
 <section>

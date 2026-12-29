@@ -124,6 +124,24 @@ export const SliderApiData: ApiPageData = {
           required: false,
         },
       ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: number; actual: number }',
+          description: 'The value is lower than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: number; actual: number }',
+          description: 'The value is higher than <code>[max]</code>.',
+        },
+        {
+          name: 'step',
+          type: '{ step: number; actual: number }',
+          description:
+            'The value cannot be reached from <code>[min]</code> using steps defined by <code>[step]</code>.',
+        },
+      ],
       publicMethods: [
         {
           name: 'writeValue',
@@ -341,6 +359,30 @@ export const SliderApiData: ApiPageData = {
           type: 'SliderRange',
           description: 'The currently selected numeric range.',
           required: false,
+        },
+      ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: number; actual: number }',
+          description: 'Either end of the range is lower than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: number; actual: number }',
+          description: 'Either end of the range is higher than <code>[max]</code>.',
+        },
+        {
+          name: 'step',
+          type: '{ step: number; actual: number }',
+          description:
+            'Either end of the range cannot be reached from <code>[min]</code> using steps defined by <code>[step]</code>.',
+        },
+        {
+          name: 'minimumDistance',
+          type: '{ requiredDistance: number; actualDistance: number }',
+          description:
+            'The ends of the range are closer to each other than allowed by <code>[minimumDistance]</code>. The distances are expressed in the units of the value, not in steps.',
         },
       ],
     },

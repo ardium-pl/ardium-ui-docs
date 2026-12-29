@@ -505,6 +505,14 @@ export const SelectApiData: ApiPageData = {
           deprecated: true,
         },
       ],
+      validationErrors: [
+        {
+          name: 'maxlength',
+          type: '{ requiredLength: number; actualLength: number }',
+          description:
+            'More options are selected than allowed by <code>[maxLength]</code>. Only in multiple-select mode.',
+        },
+      ],
       publicMethods: [
         {
           name: 'open',

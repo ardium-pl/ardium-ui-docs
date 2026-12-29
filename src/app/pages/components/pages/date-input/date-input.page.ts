@@ -116,7 +116,7 @@ export class DateInputPage {
       activeView: ArdCalendarView.Days,
       firstWeekday: 1,
       staticHeight: true,
-      filter: date => date.getDay() !== 0 && date.getDay() !== 6,
+      filter: date => date.getDay() === 0 || date.getDay() === 6,
     });`;
 
   readonly providingDateInputDefaultsCode = dedent`provideDateInputDefaults({

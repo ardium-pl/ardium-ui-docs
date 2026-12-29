@@ -58,6 +58,14 @@ export const SegmentApiData: ApiPageData = {
         { name: 'change', type: 'never', description: 'Deprecated inherited output. Use valueChange instead.', deprecated: true },
         { name: 'selectedChange', type: 'never', description: 'Deprecated. Use valueChange instead.', deprecated: true },
       ],
+      validationErrors: [
+        {
+          name: 'maxlength',
+          type: '{ requiredLength: number; actualLength: number }',
+          description:
+            'More options are selected than allowed by <code>[maxLength]</code>. Only in multiple-select mode.',
+        },
+      ],
       publicMethods: [
         { name: 'selectItem', params: [{ name: 'items', type: 'ArdOptionSimple[]', required: true }], returnType: 'void', description: 'Selects one or more option items.' },
         { name: 'unselectItem', params: [{ name: 'items', type: 'ArdOptionSimple[]', required: true }], returnType: 'void', description: 'Unselects one or more option items.' },

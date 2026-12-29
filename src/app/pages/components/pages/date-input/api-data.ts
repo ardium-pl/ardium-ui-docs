@@ -236,7 +236,7 @@ export const DateInputApiData: ApiPageData = {
         {
           name: 'filter',
           type: 'ArdCalendarFilterFn | null',
-          description: 'Predicate that returns true for selectable dates.',
+          description: 'Predicate that returns true for dates that cannot be selected.',
           default: 'null',
           required: false,
         },
@@ -291,7 +291,7 @@ export const DateInputApiData: ApiPageData = {
         {
           name: 'deserializeFn',
           type: 'ArdDateInputDeserializeFn<Date>',
-          description: 'Converts typed text and the previous value into a Date or null.',
+          description: 'Converts typed text and the previous value into a Date or null. By default accepts day/month/year, year/month/day, day/month, and year.',
           required: false,
         },
         {
@@ -488,6 +488,29 @@ export const DateInputApiData: ApiPageData = {
           type: 'Date | null',
           description: 'Deprecated. Use <code>valueChange</code> instead.',
           deprecated: true,
+        },
+      ],
+      validationErrors: [
+        {
+          name: 'invalidDate',
+          type: '{ actualText: string }',
+          description: 'The typed text could not be converted into a date by <code>[deserializeFn]</code>.',
+          inSignalForms: true,
+        },
+        {
+          name: 'min',
+          type: '{ min: Date; actual: Date }',
+          description: 'The date is earlier than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: Date; actual: Date }',
+          description: 'The date is later than <code>[max]</code>.',
+        },
+        {
+          name: 'dateNotAllowed',
+          type: '{ actual: Date }',
+          description: 'The date is blocked by <code>[filter]</code>.',
         },
       ],
       templates: [
@@ -786,6 +809,34 @@ export const DateInputApiData: ApiPageData = {
           description: 'Emitted when a month is selected.',
         },
       ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: Date; actual: Date }',
+          description: 'Either end of the range is earlier than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: Date; actual: Date }',
+          description: 'Either end of the range is later than <code>[max]</code>.',
+        },
+        {
+          name: 'dateNotAllowed',
+          type: '{ actual: Date }',
+          description: 'Either end of the range is blocked by <code>[filter]</code>.',
+        },
+        {
+          name: 'dateRangeIncomplete',
+          type: '{ from: Date }',
+          description: 'Only the start of the range is selected.',
+          inSignalForms: true,
+        },
+        {
+          name: 'dateRangeOrder',
+          type: '{ from: Date; to: Date }',
+          description: 'The start of the range is later than its end.',
+        },
+      ],
       templates: [
         {
           name: 'Prefix Template',
@@ -903,7 +954,7 @@ export const DateInputApiData: ApiPageData = {
         {
           name: 'filter',
           type: 'ArdCalendarFilterFn | null',
-          description: 'Selectable-date predicate.',
+          description: 'Predicate that returns true for dates that cannot be selected.',
           required: false,
         },
         {
@@ -1001,6 +1052,34 @@ export const DateInputApiData: ApiPageData = {
           name: 'monthSelect',
           type: 'number',
           description: 'Emitted when a month is selected.',
+        },
+      ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: Date; actual: Date }',
+          description: 'Either end of the range is earlier than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: Date; actual: Date }',
+          description: 'Either end of the range is later than <code>[max]</code>.',
+        },
+        {
+          name: 'dateNotAllowed',
+          type: '{ actual: Date }',
+          description: 'Either end of the range is blocked by <code>[filter]</code>.',
+        },
+        {
+          name: 'dateRangeIncomplete',
+          type: '{ from: Date }',
+          description: 'Only the start of the range is selected.',
+          inSignalForms: true,
+        },
+        {
+          name: 'dateRangeOrder',
+          type: '{ from: Date; to: Date }',
+          description: 'The start of the range is later than its end.',
         },
       ],
     },
@@ -1109,7 +1188,7 @@ export const DateInputApiData: ApiPageData = {
         {
           name: 'filter',
           type: 'ArdCalendarFilterFn | null',
-          description: 'Selectable-date predicate.',
+          description: 'Predicate that returns true for dates that cannot be selected.',
           required: false,
         },
         {
@@ -1268,6 +1347,23 @@ export const DateInputApiData: ApiPageData = {
           description: 'Emitted after calendar control touch.',
         },
       ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: Date; actual: Date }',
+          description: 'The date is earlier than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: Date; actual: Date }',
+          description: 'The date is later than <code>[max]</code>.',
+        },
+        {
+          name: 'dateNotAllowed',
+          type: '{ actual: Date }',
+          description: 'The date is blocked by <code>[filter]</code>.',
+        },
+      ],
       templates: [
         {
           name: 'Days View Header Template',
@@ -1370,7 +1466,7 @@ export const DateInputApiData: ApiPageData = {
         {
           name: 'filter',
           type: 'ArdCalendarFilterFn | null',
-          description: 'Selectable-date predicate.',
+          description: 'Predicate that returns true for dates that cannot be selected.',
           required: false,
         },
         {
@@ -1464,6 +1560,33 @@ export const DateInputApiData: ApiPageData = {
           name: 'monthSelect',
           type: 'number',
           description: 'Emitted when month is selected.',
+        },
+      ],
+      validationErrors: [
+        {
+          name: 'min',
+          type: '{ min: Date; actual: Date }',
+          description: 'Either end of the range is earlier than <code>[min]</code>.',
+        },
+        {
+          name: 'max',
+          type: '{ max: Date; actual: Date }',
+          description: 'Either end of the range is later than <code>[max]</code>.',
+        },
+        {
+          name: 'dateNotAllowed',
+          type: '{ actual: Date }',
+          description: 'Either end of the range is blocked by <code>[filter]</code>.',
+        },
+        {
+          name: 'dateRangeIncomplete',
+          type: '{ from: Date }',
+          description: 'Only the start of the range is selected.',
+        },
+        {
+          name: 'dateRangeOrder',
+          type: '{ from: Date; to: Date }',
+          description: 'The start of the range is later than its end.',
         },
       ],
     },

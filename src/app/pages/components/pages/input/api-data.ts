@@ -208,6 +208,13 @@ export const InputApiData: ApiPageData = {
           deprecated: true,
         },
       ],
+      validationErrors: [
+        {
+          name: 'maxlength',
+          type: '{ requiredLength: number; actualLength: number }',
+          description: 'The text is longer than allowed by <code>[maxLength]</code>.',
+        },
+      ],
       publicMethods: [
         {
           name: 'focus',

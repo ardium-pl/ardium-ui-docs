@@ -97,6 +97,14 @@ export const CheckboxApiData: ApiPageData = {
           deprecated: true,
         },
       ],
+      validationErrors: [
+        {
+          name: 'required',
+          type: 'true',
+          description:
+            'The checkbox is not selected, but the <code>required</code> attribute is set. Not reported if only <code>Validators.required</code> is used, because it accepts <code>false</code>.',
+        },
+      ],
       templates: [
         {
           name: 'Checkbox icon template',

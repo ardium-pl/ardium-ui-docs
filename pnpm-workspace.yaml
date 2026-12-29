@@ -13,5 +13,5 @@ minimumReleaseAgeExclude:
   - '@angular/cli@21.2.33'
   - '@ngtools/webpack@21.2.33'
   - '@schematics/angular@21.2.33'
-  - '@ardium-pl/ui@5.0.2'
+  - '@ardium-pl/ui@5.0.2 || 5.1.0'
   - '@ardium-pl/devkit@8.4.4 || 8.4.5'
