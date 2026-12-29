@@ -44,7 +44,8 @@ jobs:
 
       - name: Install script dependencies
         working-directory: ./scripts
-        run: pnpm install --frozen-lockfile
+        # without this flag, pnpm installs the root project again, because of pnpm-workspace.yaml
+        run: pnpm install --frozen-lockfile --ignore-workspace
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
