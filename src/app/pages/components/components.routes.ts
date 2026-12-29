@@ -8,6 +8,7 @@ import { ButtonPage } from './pages/button/button.page';
 import { ButtonStylingData } from './pages/button/styling-data';
 import { CheckboxListApiData } from './pages/checkbox-list/api-data';
 import { CheckboxListPage } from './pages/checkbox-list/checkbox-list.page';
+import { CheckboxListExceptionsData } from './pages/checkbox-list/exceptions-data';
 import { CheckboxListStylingData } from './pages/checkbox-list/styling-data';
 import { CheckboxApiData } from './pages/checkbox/api-data';
 import { CheckboxPage } from './pages/checkbox/checkbox.page';
@@ -33,6 +34,7 @@ import { IconButtonApiData } from './pages/icon-button/api-data';
 import { IconButtonPage } from './pages/icon-button/icon-button.page';
 import { IconButtonStylingData } from './pages/icon-button/styling-data';
 import { InputApiData } from './pages/input/api-data';
+import { InputExceptionsData } from './pages/input/exceptions-data';
 import { InputPage } from './pages/input/input.page';
 import { InputStylingData } from './pages/input/styling-data';
 import { KbdApiData } from './pages/kbd/api-data';
@@ -146,7 +148,7 @@ export const componentRouteData = () => [
     'Allows the user to select multiple items from a list.',
     CheckboxListPage,
     CheckboxListApiData,
-    undefined,
+    CheckboxListExceptionsData,
     CheckboxListStylingData,
     undefined,
     'Form Elements'
@@ -216,7 +218,7 @@ export const componentRouteData = () => [
     'A basic text input field.',
     InputPage,
     InputApiData,
-    undefined,
+    InputExceptionsData,
     InputStylingData,
     undefined,
     'Form Elements'
